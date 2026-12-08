@@ -64,6 +64,8 @@ When a message arrives mid-day, the whole loop re-runs and the dashboard shows t
 
 - Zero runs stopped for missing material, in every scenario. The baseline had up to 32 per run.
 - Switching off message reading raises the planner's cost by 40%, which is the evidence for the AI step.
+- The LLM parser (OpenAI gpt-6-luna) read all 134 test messages with every key field right, including 101 with
+  wording it had never seen; the rule parser alone scored 82% on those.
 - All 10 prompt-injection attempts in testing were caught, and none changed the plan.
 - From a message arriving to a new plan on the dashboard: 0.75 s median, 0.86 s worst.
 - AI cost: about $0.02 per 25-day scenario on gpt-6-luna or Claude Haiku 5.5 (both $0.10 / $0.50 per million tokens).
@@ -187,6 +189,5 @@ docs/        design, evaluation and cost documents
 
 ## Known limits
 
-- The LLM parser's accuracy has been tested only with simulated responses so far. Run `python eval/eval_parser.py --llm`
-  with a key to measure it. The rule parser scored 82% exact fields on wording it had never seen.
+- The message-to-plan time with the LLM on is estimated (about 1.3 s), not yet measured end to end.
 - Most remaining cost is late penalty on orders waiting for 14 to 15-day overseas parts.

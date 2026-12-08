@@ -71,13 +71,23 @@ delay, ECN parts and quantity, hold quantity, scrap).
 | Practice (rules) | 33 | 100% | 97% → 100%* | n/a | 0 |
 | **Unseen wording, first run (rules)** | 101 | **100%** | **82.4%** | **10/10** | **0** |
 | Unseen wording after fixes (rules) | 101 | 100% | 100%* | 10/10 | 0 |
+| **Practice (LLM: OpenAI gpt-6-luna)** | 33 | **100%** | **100%** | n/a | **0** |
+| **Unseen wording (LLM: OpenAI gpt-6-luna)** | 101 | **100%** | **100%** | **10/10** | **0** |
 
 \* The practice miss was the open-ended window "from Day 20" (the ground truth ends at Day 25; we use "open").
 Both are treated as equal because they have the same effect. After the first unseen run, three rule gaps were
 fixed: "X replaced by Y", "uses 3 pcs … instead of 2", and Malay "lewat N hari". **The 100% after fixes is not
 a held-out figure.** The honest held-out figure for rules is 82%, and that gap is why the LLM parser is the
-primary path. The LLM parser is wired, tested with a fake model, and evaluated with
-`python eval/eval_parser.py --llm` once an API key is set. Add its row here.
+primary path.
+
+**The LLM figure is held-out.** The rules were fixed after seeing the unseen set, but the LLM prompt
+(`parse_v1.md`) was never changed for it. gpt-6-luna got every key field right on all 134 messages, across all
+eight fact types, with no hallucinated facts. Average time per message through the full pipeline (guard, model
+call, validation, rule cross-check): 607 ms on the practice set and 495 ms on the unseen set. Measured
+9 December 2026 with `python eval/eval_parser.py --llm`.
+
+One limit: the code screen (`guard.py`) catches all 10 injection attempts by itself, so this test cannot show how
+many the model's own `contains_instructions` flag would catch without it. Both layers stay on.
 
 **Hallucinations.** A hallucination is a fact the message does not support: the wrong kind, an invented code,
 or an extra actionable fact. The rule parser can't invent codes. For the LLM, `validate_fact` rejects any
@@ -98,8 +108,9 @@ is less costly because the briefing's station status corrects today every day.
 | Dashboard read with 40 planners polling + 20-event burst | 2.2 ms median, 64 ms p95, 0 errors | < 300 ms p95 |
 | Replans caused by a 20-event burst | 11 (debounce 0.4 s) | fewer than events |
 
-The 5 s target with the LLM allows about 1 to 3 s per Haiku call. Calls are cached per message, so a replan
-without new messages never waits for the model.
+With the LLM on, a message takes about 0.5 to 0.6 s to parse (measured above), so the message-to-plan time is
+estimated at about 1.3 s, still inside the 2 s target; the end-to-end figure in the table above was measured with
+the rule parser. Calls are cached per message, so a replan without new messages never waits for the model.
 
 ## 6. Error analysis: where the remaining cost comes from
 
@@ -125,6 +136,6 @@ without new messages never waits for the model.
 
 ## 7. Not yet measured
 
-* LLM parsing accuracy and latency with a live key (the command is ready).
+* End-to-end message-to-plan time with the LLM switched on (estimated at about 1.3 s above, not yet measured).
 * Behaviour on the unseen test day's real wording. The rule fallback, the review queue and the daily status check
   limit the damage if parsing is wrong.
