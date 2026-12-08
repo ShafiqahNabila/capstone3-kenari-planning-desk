@@ -9,6 +9,7 @@ import json
 import random
 import threading
 import time
+import urllib.error
 import urllib.request
 
 ap = argparse.ArgumentParser()
@@ -25,7 +26,12 @@ def session():
     jar = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     req = urllib.request.Request(a.svc + "/api/login", data=json.dumps({"token": a.token}).encode(), headers={"Content-Type": "application/json"}, method="POST")
-    op.open(req, timeout=10).read()
+    try:
+        op.open(req, timeout=10).read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Login refused ({e.code}): check the token printed by service/app.py.")
+    except (urllib.error.URLError, OSError):
+        raise SystemExit(f"Cannot reach the planner service at {a.svc}. Start it first: py service\\app.py")
     return op
 
 
@@ -52,8 +58,11 @@ def planner(i):
 
 
 def health():
-    with urllib.request.urlopen(a.svc + "/api/health", timeout=10) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(a.svc + "/api/health", timeout=10) as r:
+            return json.load(r)
+    except (urllib.error.URLError, OSError):
+        raise SystemExit(f"Cannot reach the planner service at {a.svc}. Start it first: py service\\app.py")
 
 
 h0 = health()

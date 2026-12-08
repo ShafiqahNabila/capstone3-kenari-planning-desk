@@ -33,6 +33,9 @@ def call(base, path, body=None, svc=False):
             return json.load(r)
     except urllib.error.HTTPError as e:
         return json.load(e)
+    except (urllib.error.URLError, OSError):
+        which = "planner service (py service\\app.py)" if base == a.svc else "simulator (py simulator\\app\\server.py)"
+        raise SystemExit(f"Cannot reach the {which} at {base}. Start it first, then run this again.")
 
 
 def wait_plan():

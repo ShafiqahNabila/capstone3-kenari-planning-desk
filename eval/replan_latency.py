@@ -7,6 +7,7 @@ import json
 import random
 import threading
 import time
+import urllib.error
 import urllib.request
 
 ap = argparse.ArgumentParser()
@@ -15,9 +16,19 @@ ap.add_argument("--sim", default="http://localhost:8090")
 ap.add_argument("--token", required=True)
 ap.add_argument("--n", type=int, default=8)
 a = ap.parse_args()
+
+def _login_or_explain(opener, url, token):
+    try:
+        opener.open(urllib.request.Request(url + "/api/login", data=json.dumps({"token": token}).encode(),
+                                           headers={"Content-Type": "application/json"}, method="POST"), timeout=10).read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Login refused ({e.code}): check the token printed by service/app.py.")
+    except (urllib.error.URLError, OSError):
+        raise SystemExit(f"Cannot reach the planner service at {url}. Start it first: py service\\app.py "
+                         f"(and the simulator: py simulator\\app\\server.py).")
 jar = http.cookiejar.CookieJar()
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-op.open(urllib.request.Request(a.svc + "/api/login", data=json.dumps({"token": a.token}).encode(), headers={"Content-Type": "application/json"}, method="POST")).read()
+_login_or_explain(op, a.svc, a.token)
 plans = []
 
 
