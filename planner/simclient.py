@@ -11,7 +11,7 @@ import urllib.request
 
 
 class HttpSim:
-    def __init__(self, base="http://localhost:8090", timeout=10.0):
+    def __init__(self, base="http://127.0.0.1:8090", timeout=10.0):
         self.base = base.rstrip("/")
         self.timeout = timeout
 

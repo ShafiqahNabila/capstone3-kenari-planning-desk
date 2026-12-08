@@ -10,8 +10,8 @@ import time
 import urllib.request
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--sim", default="http://localhost:8090")
-ap.add_argument("--svc", default="http://localhost:8095")
+ap.add_argument("--sim", default="http://127.0.0.1:8090")
+ap.add_argument("--svc", default="http://127.0.0.1:8095")
 ap.add_argument("--scenario", default="practice1.json")
 ap.add_argument("--to-day", type=int, default=6)
 ap.add_argument("--token", required=True)

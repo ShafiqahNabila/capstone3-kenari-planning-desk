@@ -1,6 +1,6 @@
 """Run the planner over a whole scenario without the UI.
     python run_headless.py --scenario simulator/scenarios/practice1.json            (in-process, fast)
-    python run_headless.py --url http://localhost:8090                             (against the real API)"""
+    python run_headless.py --url http://127.0.0.1:8090                             (against the real API)"""
 import argparse
 import json
 import os

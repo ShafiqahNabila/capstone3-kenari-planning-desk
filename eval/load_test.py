@@ -13,8 +13,8 @@ import urllib.error
 import urllib.request
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--svc", default="http://localhost:8095")
-ap.add_argument("--sim", default="http://localhost:8090")
+ap.add_argument("--svc", default="http://127.0.0.1:8095")
+ap.add_argument("--sim", default="http://127.0.0.1:8090")
 ap.add_argument("--token", required=True)
 ap.add_argument("--planners", type=int, default=40)
 ap.add_argument("--events", type=int, default=20)

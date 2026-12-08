@@ -11,7 +11,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser()
-ap.add_argument("--svc", default="http://localhost:8095")
+ap.add_argument("--svc", default="http://127.0.0.1:8095")
 ap.add_argument("--token", required=True)
 ap.add_argument("--out", default=os.path.join(ROOT, "demo", "kenari-planning-desk-demo.html"))
 a = ap.parse_args()

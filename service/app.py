@@ -1,6 +1,6 @@
 """Kenari planner service: the planning engine behind an authenticated web API and the planner dashboard.
 
-Run:  SIM_URL=http://localhost:8090 python service/app.py          (dashboard on http://localhost:8095)
+Run:  SIM_URL=http://127.0.0.1:8090 python service/app.py          (dashboard on http://127.0.0.1:8095)
 
 Design
   * one planning worker thread owns the engine (it is not thread-safe); requests only enqueue work
@@ -36,7 +36,7 @@ from planner.fallback import fallback_plan  # noqa: E402
 from planner.master import Master  # noqa: E402
 from planner.simclient import HttpSim  # noqa: E402
 
-SIM_URL = os.getenv("SIM_URL", "http://localhost:8090")
+SIM_URL = os.getenv("SIM_URL", "http://127.0.0.1:8090")
 HISTORY_DIR = os.getenv("HISTORY_DIR", os.path.join(ROOT, "simulator", "history"))
 SECRET = os.getenv("PLANNER_SECRET") or secrets.token_hex(32)
 REPLAN_TIMEOUT_S = float(os.getenv("REPLAN_TIMEOUT_S", "20"))
