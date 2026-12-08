@@ -46,7 +46,15 @@ def wait_plan():
 
 print(call(a.svc, "/api/login", {"token": a.token}))
 print(call(a.sim, "/reset", {"scenario": a.scenario}))
-time.sleep(2)
+# wait until the planner has re-planned the FRESH Day 1; right after a reset it can still show the old day
+for _ in range(120):
+    st = call(a.svc, "/api/state")
+    if st.get("day") == 1 and st.get("latest") and st["latest"]["day"] == 1 and not st.get("committed"):
+        break
+    time.sleep(0.5)
+else:
+    raise SystemExit("the planner did not show a fresh Day 1 plan after the reset; is service/app.py running?")
+print("fresh Day 1 plan ready")
 while True:
     st = wait_plan()
     if st["day"] >= a.to_day:
