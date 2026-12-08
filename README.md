@@ -1,0 +1,183 @@
+# Kenari Planning Desk
+
+**A production and material planner for a simulated electronics factory.** Each working day it reads the factory's
+status and inbox messages, then decides what each of the six stations produces, which materials to buy, and where
+to use overtime or expediting. The messages arrive as WhatsApp chats, emails and machine alerts, in English and
+Malay. A planner reviews each decision on a web dashboard. A language model (Claude) only turns messages into
+structured facts. Every production and purchasing decision is made by deterministic Python code that can be
+checked and repeated.
+
+Built for Capstone 3. The factory is Kenari Electronics Sdn Bhd, a fictional contract manufacturer. It is played
+by the course's simulator (in `simulator/`) over 25 working days. The score is the total cost in ringgit: late
+penalties, overtime, expediting premiums, holding cost, scrapped material and obsolete stock.
+
+![Dashboard on Day 6: the S2 reflow oven is down, a rush order has arrived, and a suspicious message is held for review](docs/images/dashboard-orders.png)
+
+## The problem it solves
+
+The factory has 6 stations (SMT, reflow, manual insertion, wave solder, test, final assembly), 10 products with
+different routings, and 35 materials from a 3-day local distributor and a 7 to 15-day overseas supplier.
+Each day brings new and rush orders, machine breakdowns, supplier delays, engineering changes to bills of
+materials, quality holds and yield drops. Most of these are announced **only as free text**, for example:
+
+> "S2 reflow oven: heater zone 3 fault overnight. Technician thinks about 2 days. Will update."
+>
+> "Rush lagi! Bayu Controls nak 300 unit SA700 sebelum Day 7. Penalty tinggi."
+>
+> "Pacific Asia: customs inspection hold, expect +4 days on everything arriving from Day 20."
+
+The provided baseline schedules by due date and ignores the messages. It loses about RM 60,000 per run on the
+practice scenarios, 97% of it in late penalties.
+
+## What it does every day
+
+1. **Reads every new message** and turns it into a checked fact. For example, "S2 down from Day 6 for about
+   2 days, full loss, medium confidence" or "Pacific Asia deliveries due Day 14–20 arrive 5 days later". It
+   screens each message for prompt injection first.
+2. **Updates its picture of the factory.** That covers capacity lost per station per day, the *real* arrival
+   date of every purchase order (the simulator only shows the promised date), bills of materials after each
+   engineering change, and stock after quality holds.
+3. **Plans purchases.** It builds requirements per material per day from open orders plus a forecast from 60
+   days of order history, sets safety stock from supplier reliability history, and buys from the fastest
+   supplier, respecting MOQs and order multiples.
+4. **Tests expediting.** For any material that runs short before a normal order can land, it projects the cost
+   with and without expediting, at several quantities. It also tests parts that only help together, such as
+   DISPLAY and IC-WIFI for the SM900 smart meter.
+5. **Sequences production.** It compares 4 priority rules, 2 overtime policies and pre-building ahead of
+   engineering changes by projecting each to Day 25 on a fast copy of the simulator's rules, then keeps the
+   cheapest. Runs are grouped by product to avoid setup time.
+6. **Decides overtime** station by station, keeping it only when the projected saving beats RM 3 a minute.
+7. **Validates the plan** and dry-runs it against the simulator before anything is committed.
+8. **Explains the plan** in plain sentences built from the real numbers. It flags decisions for a human: large
+   expedites, heavy overtime, rush orders that will be late, and doubtful or suspicious messages.
+
+When a message arrives mid-day, the whole loop re-runs and the dashboard shows the new plan version
+**in under a second**, with a before-and-after comparison.
+
+## Results
+
+| Scenario | Provided baseline | This planner | Change | Orders on time (baseline → planner) |
+| --- | --- | --- | --- | --- |
+| practice1 | RM 60,669 | RM 29,984 | −51% | 33% → 66% |
+| practice2 | RM 63,310 | RM 31,192 | −51% | 61% → 82% |
+| 5 generated scenarios with unseen wording | RM 336,643 | RM 133,624 | −60% | 9–47% → 61–76% |
+
+- Zero runs stopped for missing material, in every scenario. The baseline had up to 32 per run.
+- Switching off message reading raises the planner's cost by 40%, which is the evidence for the AI step.
+- All 10 prompt-injection attempts in testing were caught, and none changed the plan.
+- From a message arriving to a new plan on the dashboard: 0.75 s median, 0.86 s worst.
+- AI cost: about $0.02 per 25-day scenario on Claude Haiku 5.5.
+
+Full method, ablations and error analysis are in [docs/EVALUATION.md](docs/EVALUATION.md).
+
+## How it is built
+
+```mermaid
+flowchart LR
+  D[Planner dashboard<br/>browser] <-->|HTTPS + live updates| S[Planner service<br/>Flask, port 8095]
+  S <-->|briefing, plans, events| F[Factory simulator<br/>Flask, port 8090]
+  S --> L[planner library]
+  L <-->|message in, facts out| C[Claude API<br/>Haiku 5.5]
+```
+
+| Part | Done by | Why |
+| --- | --- | --- |
+| Reading messages | Claude, with a fixed output schema | Open-ended language, mixed English and Malay |
+| Checking each fact against master data, cross-checking with a rule parser | Code | Stops invented codes and impossible dates |
+| Capacity, arrivals, purchasing, sequencing, overtime, expediting | Code | Must be exact, fast and repeatable |
+| Explanations | Code writes every number | A planner must be able to trust each figure |
+| Approvals | Code rules with configurable limits | Accountability |
+
+If the AI is unavailable, a rule-based parser takes over automatically. If the planning engine fails, a simple
+always-valid plan is produced instead.
+
+### The dashboard
+
+- **Line strip:** the six stations in flow order. Each shows a status light, today's load against capacity,
+  lost minutes, overtime and when it is back in service.
+- **Orders:** the job queue by due date, with progress through each station, expected finish, and why an order
+  will be late.
+- **Materials:** stock, needs over the next 10 days, purchase orders with real arrival dates (delays struck
+  through), projected stock and what is being bought.
+- **Stations:** a 10-day capacity calendar and today's run sequence with setups.
+- **What changed:** before and after any two plan versions, plus the new facts from today's messages.
+- **Decisions and inbox:** one-click approve or reject, and every message shown with what it was read as.
+
+![What changed: before and after the mid-day rush order and supplier message](docs/images/dashboard-what-changed.png)
+
+A full saved snapshot of the dashboard (it opens in any browser without running anything) is at
+[demo/kenari-planning-desk-demo.html](demo/kenari-planning-desk-demo.html).
+
+### Security and load
+
+- Logins with viewer, planner and admin roles; signed session cookies; CSRF protection; rate limits; secrets
+  only from environment variables.
+- Prompt-injection defence in layers. Messages are fenced as untrusted data, the model must flag any instruction
+  it sees, and a separate code screen checks English and Malay patterns. Any hit is held until a planner approves.
+- One planning worker with a queue. Bursts of events are merged into one replan, dashboard reads are cached, and
+  memory is saved to disk so a restart loses nothing.
+
+Details: [docs/DESIGN.md](docs/DESIGN.md) · AI cost: [docs/COST.md](docs/COST.md)
+
+## Run it
+
+Python 3.11 or newer.
+
+```bash
+git clone https://github.com/ShafiqahNabila/capstone3-kenari-planning-desk.git
+cd capstone3-kenari-planning-desk
+pip install -r requirements.txt
+
+# Terminal 1: the factory simulator (practice mode)
+cd simulator/app
+ALLOW_RESET=1 python server.py              # Windows PowerShell: $env:ALLOW_RESET=1; python server.py
+
+# Terminal 2: the planner service and dashboard
+python service/app.py                       # prints three login tokens
+```
+
+Open http://localhost:8095 and sign in with the **planner** token. Click **Commit Day 1 plan** to advance a day,
+or switch on **Autopilot**.
+
+To use the AI parser, set `ANTHROPIC_API_KEY` before starting the service (never commit it). Without a key the
+rule parser is used and everything else works the same.
+
+Docker alternative: `docker compose up --build` (simulator on 8090, planner on 8095).
+
+### Live demo
+
+```bash
+python tools/demo_drive.py --to-day 6 --token <planner token>
+```
+
+This resets practice1, commits Days 1 to 5, then on Day 6 (when the S2 oven breaks down) injects a rush order
+and a supplier message containing a hostile instruction.
+
+### Evaluate
+
+```bash
+python run_headless.py --scenario simulator/scenarios/practice1.json   # one full run, about 5 s
+python eval/run_eval.py                       # baseline vs planner vs ablations, 7 scenarios
+python eval/eval_parser.py [--llm]            # message-parsing accuracy and injection detection
+python eval/load_test.py --token <viewer token>        # 40 planners and a 20-event burst
+python eval/replan_latency.py --token <viewer token>   # message to new plan time
+python tests/test_llm_harness.py              # AI harness tests with a fake model
+```
+
+## Repository layout
+
+```
+planner/     planning engine (engine.py), simulator copy and optimiser (model.py), purchasing (mrp.py),
+             memory and beliefs (world.py), Claude parser (llm.py), rule parser, injection guard, fallback plan
+service/     Flask API, auth, queue, live updates, and the dashboard (service/static)
+eval/        scenario generator, evaluation, parser accuracy, load and latency tests, results/
+tools/       demo driver and snapshot builder
+simulator/   the course's factory simulator, practice and generated scenarios, history data
+docs/        design, evaluation and cost documents
+```
+
+## Known limits
+
+- The Claude parser's accuracy has been tested only with a fake model so far. Run `python eval/eval_parser.py --llm`
+  with a key to measure it. The rule parser scored 82% exact fields on wording it had never seen.
+- Most remaining cost is late penalty on orders waiting for 14 to 15-day overseas parts.

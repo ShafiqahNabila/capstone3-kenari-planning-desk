@@ -1,0 +1,19 @@
+services:
+  factory:
+    build: ./simulator
+    ports: ["8090:8090"]
+    environment:
+      SCENARIO: /srv/scenarios/practice1.json
+      ALLOW_RESET: "1"
+      MODE: "manual"
+  planner:
+    build: .
+    ports: ["8095:8095"]
+    depends_on: [factory]
+    environment:
+      SIM_URL: http://factory:8090
+      APPROVAL_MODE: auto
+      # ANTHROPIC_API_KEY: set in a .env file, never commit it
+      # PLANNER_USERS: "alice:planner:<token>,bob:viewer:<token>"
+      # PLANNER_SECRET: "<long random string>"
+    env_file: [{path: .env, required: false}]

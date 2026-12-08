@@ -1,0 +1,3100 @@
+[
+ {
+  "scenario": "practice1",
+  "mode": "baseline",
+  "total": 60673.7,
+  "cost": {
+   "late_penalty": 59050.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 1623.7,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 64,
+   "orders_done": 41,
+   "on_time": 21,
+   "late_days": 81,
+   "shortage_events": 18,
+   "shortage_units": 2711,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 32.8,
+   "open_orders": 23
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 0,
+  "top_late": [
+   {
+    "order": "O0062",
+    "product": "PS510",
+    "qty": 590,
+    "due": 8,
+    "done": 12,
+    "days": 4,
+    "penalty": 6000,
+    "rush": true
+   },
+   {
+    "order": "O0013",
+    "product": "GW300",
+    "qty": 140,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0020",
+    "product": "GW300",
+    "qty": 480,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0023",
+    "product": "SM900",
+    "qty": 380,
+    "due": 10,
+    "done": 22,
+    "days": 12,
+    "penalty": 3600,
+    "rush": false
+   },
+   {
+    "order": "O0024",
+    "product": "GW300",
+    "qty": 120,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 3500,
+    "rush": false
+   },
+   {
+    "order": "O0063",
+    "product": "LD200",
+    "qty": 360,
+    "due": 10,
+    "done": 13,
+    "days": 3,
+    "penalty": 3000,
+    "rush": true
+   },
+   {
+    "order": "O0036",
+    "product": "GW300",
+    "qty": 480,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 160,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 2600,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "practice1",
+  "mode": "planner",
+  "total": 29984.1,
+  "cost": {
+   "late_penalty": 21500.0,
+   "overtime": 900.0,
+   "expedite": 4307.0,
+   "holding": 3277.1,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 64,
+   "orders_done": 58,
+   "on_time": 42,
+   "late_days": 61,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 65.6,
+   "open_orders": 6
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 274,
+  "replan_ms_max": 1136,
+  "top_late": [
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 440,
+    "due": 6,
+    "done": null,
+    "days": 20,
+    "penalty": 4000,
+    "rush": false
+   },
+   {
+    "order": "O0020",
+    "product": "GW300",
+    "qty": 480,
+    "due": 11,
+    "done": 23,
+    "days": 12,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0036",
+    "product": "GW300",
+    "qty": 480,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0008",
+    "product": "SM900",
+    "qty": 280,
+    "due": 10,
+    "done": 21,
+    "days": 11,
+    "penalty": 2200,
+    "rush": false
+   },
+   {
+    "order": "O0039",
+    "product": "GW300",
+    "qty": 280,
+    "due": 17,
+    "done": 25,
+    "days": 8,
+    "penalty": 1600,
+    "rush": false
+   },
+   {
+    "order": "O0031",
+    "product": "GW300",
+    "qty": 240,
+    "due": 18,
+    "done": 23,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "MC310",
+    "qty": 470,
+    "due": 6,
+    "done": 12,
+    "days": 6,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0032",
+    "product": "SM900",
+    "qty": 440,
+    "due": 17,
+    "done": 22,
+    "days": 5,
+    "penalty": 1000,
+    "rush": false
+   }
+  ],
+  "facts": 14,
+  "pending": 0
+ },
+ {
+  "scenario": "practice1",
+  "mode": "no_messages",
+  "total": 41214.18,
+  "cost": {
+   "late_penalty": 21400.0,
+   "overtime": 1440.0,
+   "expedite": 15057.0,
+   "holding": 3317.18,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 64,
+   "orders_done": 55,
+   "on_time": 41,
+   "late_days": 49,
+   "shortage_events": 20,
+   "shortage_units": 3511,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 64.1,
+   "open_orders": 9
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 243,
+  "replan_ms_max": 1428,
+  "top_late": [
+   {
+    "order": "O0036",
+    "product": "GW300",
+    "qty": 480,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 160,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 2600,
+    "rush": false
+   },
+   {
+    "order": "O0031",
+    "product": "GW300",
+    "qty": 240,
+    "due": 18,
+    "done": null,
+    "days": 8,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0039",
+    "product": "GW300",
+    "qty": 280,
+    "due": 17,
+    "done": null,
+    "days": 9,
+    "penalty": 1800,
+    "rush": false
+   },
+   {
+    "order": "O0008",
+    "product": "SM900",
+    "qty": 280,
+    "due": 10,
+    "done": 18,
+    "days": 8,
+    "penalty": 1600,
+    "rush": false
+   },
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 440,
+    "due": 6,
+    "done": 14,
+    "days": 8,
+    "penalty": 1600,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "MC310",
+    "qty": 470,
+    "due": 6,
+    "done": 13,
+    "days": 7,
+    "penalty": 1400,
+    "rush": false
+   },
+   {
+    "order": "O0032",
+    "product": "SM900",
+    "qty": 440,
+    "due": 17,
+    "done": 24,
+    "days": 7,
+    "penalty": 1400,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "practice1",
+  "mode": "no_reliability",
+  "total": 31025.2,
+  "cost": {
+   "late_penalty": 22600.0,
+   "overtime": 1080.0,
+   "expedite": 4057.0,
+   "holding": 3288.2,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 64,
+   "orders_done": 58,
+   "on_time": 44,
+   "late_days": 67,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 68.8,
+   "open_orders": 6
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 232,
+  "replan_ms_max": 1101,
+  "top_late": [
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 440,
+    "due": 6,
+    "done": null,
+    "days": 20,
+    "penalty": 4000,
+    "rush": false
+   },
+   {
+    "order": "O0020",
+    "product": "GW300",
+    "qty": 480,
+    "due": 11,
+    "done": 25,
+    "days": 14,
+    "penalty": 3500,
+    "rush": false
+   },
+   {
+    "order": "O0036",
+    "product": "GW300",
+    "qty": 480,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0008",
+    "product": "SM900",
+    "qty": 280,
+    "due": 10,
+    "done": 20,
+    "days": 10,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 160,
+    "due": 13,
+    "done": 23,
+    "days": 10,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0039",
+    "product": "GW300",
+    "qty": 280,
+    "due": 17,
+    "done": 24,
+    "days": 7,
+    "penalty": 1400,
+    "rush": false
+   },
+   {
+    "order": "O0031",
+    "product": "GW300",
+    "qty": 240,
+    "due": 18,
+    "done": 23,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "MC310",
+    "qty": 470,
+    "due": 6,
+    "done": 12,
+    "days": 6,
+    "penalty": 1200,
+    "rush": false
+   }
+  ],
+  "facts": 14,
+  "pending": 0
+ },
+ {
+  "scenario": "practice2",
+  "mode": "baseline",
+  "total": 63309.82,
+  "cost": {
+   "late_penalty": 62250.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 1059.82,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 62,
+   "orders_done": 48,
+   "on_time": 38,
+   "late_days": 37,
+   "shortage_events": 2,
+   "shortage_units": 153,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 61.3,
+   "open_orders": 14
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 0,
+  "top_late": [
+   {
+    "order": "O0059",
+    "product": "SM900",
+    "qty": 300,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 15600,
+    "rush": true
+   },
+   {
+    "order": "O0020",
+    "product": "SM900",
+    "qty": 150,
+    "due": 6,
+    "done": 25,
+    "days": 19,
+    "penalty": 5700,
+    "rush": false
+   },
+   {
+    "order": "O0014",
+    "product": "SM900",
+    "qty": 220,
+    "due": 6,
+    "done": null,
+    "days": 20,
+    "penalty": 5000,
+    "rush": false
+   },
+   {
+    "order": "O0005",
+    "product": "SM900",
+    "qty": 360,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 4800,
+    "rush": false
+   },
+   {
+    "order": "O0015",
+    "product": "GW300",
+    "qty": 440,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 4800,
+    "rush": false
+   },
+   {
+    "order": "O0060",
+    "product": "PS510",
+    "qty": 420,
+    "due": 14,
+    "done": 17,
+    "days": 3,
+    "penalty": 4500,
+    "rush": true
+   },
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 230,
+    "due": 6,
+    "done": null,
+    "days": 20,
+    "penalty": 4000,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 350,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "practice2",
+  "mode": "planner",
+  "total": 31192.0,
+  "cost": {
+   "late_penalty": 21200.0,
+   "overtime": 0.0,
+   "expedite": 7375.0,
+   "holding": 2617.0,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 62,
+   "orders_done": 55,
+   "on_time": 51,
+   "late_days": 33,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 82.3,
+   "open_orders": 7
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 198,
+  "replan_ms_max": 995,
+  "top_late": [
+   {
+    "order": "O0015",
+    "product": "GW300",
+    "qty": 440,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 4800,
+    "rush": false
+   },
+   {
+    "order": "O0005",
+    "product": "SM900",
+    "qty": 360,
+    "due": 10,
+    "done": 25,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 350,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 190,
+    "due": 15,
+    "done": 25,
+    "days": 10,
+    "penalty": 2500,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "GW300",
+    "qty": 470,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 2250,
+    "rush": false
+   },
+   {
+    "order": "O0041",
+    "product": "SM900",
+    "qty": 420,
+    "due": 20,
+    "done": null,
+    "days": 6,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 230,
+    "due": 6,
+    "done": 13,
+    "days": 7,
+    "penalty": 1400,
+    "rush": false
+   },
+   {
+    "order": "O0040",
+    "product": "GW300",
+    "qty": 130,
+    "due": 24,
+    "done": null,
+    "days": 2,
+    "penalty": 300,
+    "rush": false
+   }
+  ],
+  "facts": 19,
+  "pending": 1
+ },
+ {
+  "scenario": "practice2",
+  "mode": "no_messages",
+  "total": 33676.18,
+  "cost": {
+   "late_penalty": 21550.0,
+   "overtime": 0.0,
+   "expedite": 9250.0,
+   "holding": 2876.18,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 62,
+   "orders_done": 53,
+   "on_time": 51,
+   "late_days": 7,
+   "shortage_events": 7,
+   "shortage_units": 1736,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 82.3,
+   "open_orders": 9
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 210,
+  "replan_ms_max": 1473,
+  "top_late": [
+   {
+    "order": "O0005",
+    "product": "SM900",
+    "qty": 360,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 4800,
+    "rush": false
+   },
+   {
+    "order": "O0015",
+    "product": "GW300",
+    "qty": 440,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 4800,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 350,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 190,
+    "due": 15,
+    "done": null,
+    "days": 11,
+    "penalty": 2750,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "GW300",
+    "qty": 470,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 2250,
+    "rush": false
+   },
+   {
+    "order": "O0041",
+    "product": "SM900",
+    "qty": 420,
+    "due": 20,
+    "done": null,
+    "days": 6,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 230,
+    "due": 6,
+    "done": 12,
+    "days": 6,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0040",
+    "product": "GW300",
+    "qty": 130,
+    "due": 24,
+    "done": null,
+    "days": 2,
+    "penalty": 300,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "practice2",
+  "mode": "no_reliability",
+  "total": 36126.29,
+  "cost": {
+   "late_penalty": 25950.0,
+   "overtime": 180.0,
+   "expedite": 7375.0,
+   "holding": 2621.29,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 62,
+   "orders_done": 55,
+   "on_time": 50,
+   "late_days": 42,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 80.6,
+   "open_orders": 7
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 219,
+  "replan_ms_max": 1558,
+  "top_late": [
+   {
+    "order": "O0015",
+    "product": "GW300",
+    "qty": 440,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 4800,
+    "rush": false
+   },
+   {
+    "order": "O0005",
+    "product": "SM900",
+    "qty": 360,
+    "due": 10,
+    "done": 25,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0021",
+    "product": "GW300",
+    "qty": 230,
+    "due": 6,
+    "done": null,
+    "days": 20,
+    "penalty": 4000,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 350,
+    "due": 11,
+    "done": 25,
+    "days": 14,
+    "penalty": 3500,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 190,
+    "due": 15,
+    "done": 25,
+    "days": 10,
+    "penalty": 2500,
+    "rush": false
+   },
+   {
+    "order": "O0059",
+    "product": "SM900",
+    "qty": 300,
+    "due": 13,
+    "done": 15,
+    "days": 2,
+    "penalty": 2400,
+    "rush": true
+   },
+   {
+    "order": "O0026",
+    "product": "GW300",
+    "qty": 470,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 2250,
+    "rush": false
+   },
+   {
+    "order": "O0041",
+    "product": "SM900",
+    "qty": 420,
+    "due": 20,
+    "done": null,
+    "days": 6,
+    "penalty": 1500,
+    "rush": false
+   }
+  ],
+  "facts": 19,
+  "pending": 1
+ },
+ {
+  "scenario": "gen11",
+  "mode": "baseline",
+  "total": 26324.84,
+  "cost": {
+   "late_penalty": 25400.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 924.84,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 76,
+   "orders_done": 54,
+   "on_time": 35,
+   "late_days": 54,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 46.7,
+   "open_orders": 21
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 0,
+  "top_late": [
+   {
+    "order": "O0074",
+    "product": "SM900",
+    "qty": 410,
+    "due": 23,
+    "done": null,
+    "days": 3,
+    "penalty": 3600,
+    "rush": true
+   },
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 360,
+    "due": 9,
+    "done": 25,
+    "days": 16,
+    "penalty": 3200,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 100,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0044",
+    "product": "GW300",
+    "qty": 260,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "GW300",
+    "qty": 440,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 1950,
+    "rush": false
+   },
+   {
+    "order": "O0012",
+    "product": "SM900",
+    "qty": 150,
+    "due": 6,
+    "done": 11,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "SM900",
+    "qty": 310,
+    "due": 6,
+    "done": 11,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "GW300",
+    "qty": 490,
+    "due": 21,
+    "done": null,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "gen11",
+  "mode": "planner",
+  "total": 15475.56,
+  "cost": {
+   "late_penalty": 12900.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 2575.56,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 76,
+   "orders_done": 63,
+   "on_time": 53,
+   "late_days": 57,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 70.7,
+   "open_orders": 12
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 153,
+  "replan_ms_max": 732,
+  "top_late": [
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 360,
+    "due": 9,
+    "done": 25,
+    "days": 16,
+    "penalty": 3200,
+    "rush": false
+   },
+   {
+    "order": "O0044",
+    "product": "GW300",
+    "qty": 260,
+    "due": 16,
+    "done": 24,
+    "days": 8,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 100,
+    "due": 16,
+    "done": 23,
+    "days": 7,
+    "penalty": 2100,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "GW300",
+    "qty": 440,
+    "due": 13,
+    "done": 25,
+    "days": 12,
+    "penalty": 1800,
+    "rush": false
+   },
+   {
+    "order": "O0012",
+    "product": "SM900",
+    "qty": 150,
+    "due": 6,
+    "done": 10,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "SM900",
+    "qty": 310,
+    "due": 6,
+    "done": 10,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "GW300",
+    "qty": 490,
+    "due": 21,
+    "done": 24,
+    "days": 3,
+    "penalty": 750,
+    "rush": false
+   },
+   {
+    "order": "O0003",
+    "product": "SB100",
+    "qty": 500,
+    "due": 3,
+    "done": 4,
+    "days": 1,
+    "penalty": 200,
+    "rush": false
+   }
+  ],
+  "facts": 13,
+  "pending": 4
+ },
+ {
+  "scenario": "gen11",
+  "mode": "no_messages",
+  "total": 18112.99,
+  "cost": {
+   "late_penalty": 9800.0,
+   "overtime": 180.0,
+   "expedite": 5500.0,
+   "holding": 2632.99,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 76,
+   "orders_done": 63,
+   "on_time": 51,
+   "late_days": 40,
+   "shortage_events": 8,
+   "shortage_units": 1261,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 68.0,
+   "open_orders": 12
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 131,
+  "replan_ms_max": 740,
+  "top_late": [
+   {
+    "order": "O0044",
+    "product": "GW300",
+    "qty": 260,
+    "due": 16,
+    "done": 24,
+    "days": 8,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "GW300",
+    "qty": 440,
+    "due": 13,
+    "done": 25,
+    "days": 12,
+    "penalty": 1800,
+    "rush": false
+   },
+   {
+    "order": "O0074",
+    "product": "SM900",
+    "qty": 410,
+    "due": 23,
+    "done": 24,
+    "days": 1,
+    "penalty": 1200,
+    "rush": true
+   },
+   {
+    "order": "O0012",
+    "product": "SM900",
+    "qty": 150,
+    "due": 6,
+    "done": 10,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "SM900",
+    "qty": 310,
+    "due": 6,
+    "done": 10,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "GW300",
+    "qty": 490,
+    "due": 21,
+    "done": 25,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 360,
+    "due": 9,
+    "done": 11,
+    "days": 2,
+    "penalty": 400,
+    "rush": false
+   },
+   {
+    "order": "O0003",
+    "product": "SB100",
+    "qty": 500,
+    "due": 3,
+    "done": 4,
+    "days": 1,
+    "penalty": 200,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "gen11",
+  "mode": "no_reliability",
+  "total": 15462.31,
+  "cost": {
+   "late_penalty": 12900.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 2562.31,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 76,
+   "orders_done": 63,
+   "on_time": 53,
+   "late_days": 57,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 70.7,
+   "open_orders": 12
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 154,
+  "replan_ms_max": 896,
+  "top_late": [
+   {
+    "order": "O0025",
+    "product": "SM900",
+    "qty": 360,
+    "due": 9,
+    "done": 25,
+    "days": 16,
+    "penalty": 3200,
+    "rush": false
+   },
+   {
+    "order": "O0044",
+    "product": "GW300",
+    "qty": 260,
+    "due": 16,
+    "done": 24,
+    "days": 8,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 100,
+    "due": 16,
+    "done": 23,
+    "days": 7,
+    "penalty": 2100,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "GW300",
+    "qty": 440,
+    "due": 13,
+    "done": 25,
+    "days": 12,
+    "penalty": 1800,
+    "rush": false
+   },
+   {
+    "order": "O0012",
+    "product": "SM900",
+    "qty": 150,
+    "due": 6,
+    "done": 10,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0019",
+    "product": "SM900",
+    "qty": 310,
+    "due": 6,
+    "done": 10,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "GW300",
+    "qty": 490,
+    "due": 21,
+    "done": 24,
+    "days": 3,
+    "penalty": 750,
+    "rush": false
+   },
+   {
+    "order": "O0003",
+    "product": "SB100",
+    "qty": 500,
+    "due": 3,
+    "done": 4,
+    "days": 1,
+    "penalty": 200,
+    "rush": false
+   }
+  ],
+  "facts": 13,
+  "pending": 4
+ },
+ {
+  "scenario": "gen23",
+  "mode": "baseline",
+  "total": 126220.68,
+  "cost": {
+   "late_penalty": 124050.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 2170.68,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 80,
+   "orders_done": 28,
+   "on_time": 7,
+   "late_days": 66,
+   "shortage_events": 32,
+   "shortage_units": 7585,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 8.8,
+   "open_orders": 52
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 0,
+  "top_late": [
+   {
+    "order": "O0080",
+    "product": "GW300",
+    "qty": 140,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 21000,
+    "rush": true
+   },
+   {
+    "order": "O0078",
+    "product": "GW300",
+    "qty": 170,
+    "due": 8,
+    "done": null,
+    "days": 18,
+    "penalty": 18000,
+    "rush": true
+   },
+   {
+    "order": "O0079",
+    "product": "PS510",
+    "qty": 370,
+    "due": 20,
+    "done": null,
+    "days": 6,
+    "penalty": 6000,
+    "rush": true
+   },
+   {
+    "order": "O0002",
+    "product": "GW300",
+    "qty": 290,
+    "due": 9,
+    "done": null,
+    "days": 17,
+    "penalty": 5100,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 310,
+    "due": 9,
+    "done": null,
+    "days": 17,
+    "penalty": 5100,
+    "rush": false
+   },
+   {
+    "order": "O0077",
+    "product": "SM900",
+    "qty": 490,
+    "due": 21,
+    "done": null,
+    "days": 5,
+    "penalty": 5000,
+    "rush": true
+   },
+   {
+    "order": "O0032",
+    "product": "GW300",
+    "qty": 170,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 4200,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 270,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "gen23",
+  "mode": "planner",
+  "total": 36053.1,
+  "cost": {
+   "late_penalty": 16550.0,
+   "overtime": 1260.0,
+   "expedite": 15114.0,
+   "holding": 3129.1,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 80,
+   "orders_done": 70,
+   "on_time": 49,
+   "late_days": 75,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 61.2,
+   "open_orders": 10
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 181,
+  "replan_ms_max": 795,
+  "top_late": [
+   {
+    "order": "O0078",
+    "product": "GW300",
+    "qty": 170,
+    "due": 8,
+    "done": 11,
+    "days": 3,
+    "penalty": 3000,
+    "rush": true
+   },
+   {
+    "order": "O0013",
+    "product": "GW300",
+    "qty": 430,
+    "due": 3,
+    "done": 17,
+    "days": 14,
+    "penalty": 2100,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 270,
+    "due": 11,
+    "done": 17,
+    "days": 6,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 310,
+    "due": 9,
+    "done": 14,
+    "days": 5,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0001",
+    "product": "SM900",
+    "qty": 280,
+    "due": 9,
+    "done": 17,
+    "days": 8,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0010",
+    "product": "SM900",
+    "qty": 300,
+    "due": 10,
+    "done": 18,
+    "days": 8,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0007",
+    "product": "SM900",
+    "qty": 130,
+    "due": 6,
+    "done": 13,
+    "days": 7,
+    "penalty": 1050,
+    "rush": false
+   },
+   {
+    "order": "O0002",
+    "product": "GW300",
+    "qty": 290,
+    "due": 9,
+    "done": 12,
+    "days": 3,
+    "penalty": 900,
+    "rush": false
+   }
+  ],
+  "facts": 19,
+  "pending": 3
+ },
+ {
+  "scenario": "gen23",
+  "mode": "no_messages",
+  "total": 54845.88,
+  "cost": {
+   "late_penalty": 41400.0,
+   "overtime": 2160.0,
+   "expedite": 7364.0,
+   "holding": 3921.88,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 80,
+   "orders_done": 54,
+   "on_time": 36,
+   "late_days": 58,
+   "shortage_events": 36,
+   "shortage_units": 5709,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 45.0,
+   "open_orders": 26
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 211,
+  "replan_ms_max": 783,
+  "top_late": [
+   {
+    "order": "O0002",
+    "product": "GW300",
+    "qty": 290,
+    "due": 9,
+    "done": null,
+    "days": 17,
+    "penalty": 5100,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 310,
+    "due": 9,
+    "done": null,
+    "days": 17,
+    "penalty": 5100,
+    "rush": false
+   },
+   {
+    "order": "O0032",
+    "product": "GW300",
+    "qty": 170,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 4200,
+    "rush": false
+   },
+   {
+    "order": "O0013",
+    "product": "GW300",
+    "qty": 430,
+    "due": 3,
+    "done": null,
+    "days": 23,
+    "penalty": 3450,
+    "rush": false
+   },
+   {
+    "order": "O0078",
+    "product": "GW300",
+    "qty": 170,
+    "due": 8,
+    "done": 11,
+    "days": 3,
+    "penalty": 3000,
+    "rush": true
+   },
+   {
+    "order": "O0039",
+    "product": "GW300",
+    "qty": 210,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 2600,
+    "rush": false
+   },
+   {
+    "order": "O0001",
+    "product": "SM900",
+    "qty": 280,
+    "due": 9,
+    "done": 25,
+    "days": 16,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0010",
+    "product": "SM900",
+    "qty": 300,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 2400,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "gen23",
+  "mode": "no_reliability",
+  "total": 34740.95,
+  "cost": {
+   "late_penalty": 19900.0,
+   "overtime": 450.0,
+   "expedite": 11239.0,
+   "holding": 3151.95,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 80,
+   "orders_done": 70,
+   "on_time": 51,
+   "late_days": 93,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 63.8,
+   "open_orders": 10
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 186,
+  "replan_ms_max": 767,
+  "top_late": [
+   {
+    "order": "O0013",
+    "product": "GW300",
+    "qty": 430,
+    "due": 3,
+    "done": 25,
+    "days": 22,
+    "penalty": 3300,
+    "rush": false
+   },
+   {
+    "order": "O0078",
+    "product": "GW300",
+    "qty": 170,
+    "due": 8,
+    "done": 11,
+    "days": 3,
+    "penalty": 3000,
+    "rush": true
+   },
+   {
+    "order": "O0039",
+    "product": "GW300",
+    "qty": 210,
+    "due": 13,
+    "done": 25,
+    "days": 12,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0009",
+    "product": "SM900",
+    "qty": 270,
+    "due": 11,
+    "done": 17,
+    "days": 6,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0028",
+    "product": "GW300",
+    "qty": 310,
+    "due": 9,
+    "done": 14,
+    "days": 5,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0001",
+    "product": "SM900",
+    "qty": 280,
+    "due": 9,
+    "done": 18,
+    "days": 9,
+    "penalty": 1350,
+    "rush": false
+   },
+   {
+    "order": "O0010",
+    "product": "SM900",
+    "qty": 300,
+    "due": 10,
+    "done": 18,
+    "days": 8,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0007",
+    "product": "SM900",
+    "qty": 130,
+    "due": 6,
+    "done": 13,
+    "days": 7,
+    "penalty": 1050,
+    "rush": false
+   }
+  ],
+  "facts": 19,
+  "pending": 3
+ },
+ {
+  "scenario": "gen37",
+  "mode": "baseline",
+  "total": 66294.01,
+  "cost": {
+   "late_penalty": 64600.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 1694.01,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 83,
+   "orders_done": 50,
+   "on_time": 39,
+   "late_days": 14,
+   "shortage_events": 3,
+   "shortage_units": 815,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 47.0,
+   "open_orders": 33
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 0,
+  "top_late": [
+   {
+    "order": "O0082",
+    "product": "SM900",
+    "qty": 280,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 18000,
+    "rush": true
+   },
+   {
+    "order": "O0023",
+    "product": "GW300",
+    "qty": 160,
+    "due": 8,
+    "done": null,
+    "days": 18,
+    "penalty": 5400,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "GW300",
+    "qty": 200,
+    "due": 8,
+    "done": null,
+    "days": 18,
+    "penalty": 5400,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 440,
+    "due": 7,
+    "done": null,
+    "days": 19,
+    "penalty": 4750,
+    "rush": false
+   },
+   {
+    "order": "O0010",
+    "product": "GW300",
+    "qty": 320,
+    "due": 7,
+    "done": null,
+    "days": 19,
+    "penalty": 3800,
+    "rush": false
+   },
+   {
+    "order": "O0006",
+    "product": "SM900",
+    "qty": 370,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 180,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "GW300",
+    "qty": 400,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 2800,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "gen37",
+  "mode": "planner",
+  "total": 42421.76,
+  "cost": {
+   "late_penalty": 17400.0,
+   "overtime": 0.0,
+   "expedite": 22125.0,
+   "holding": 2896.76,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 83,
+   "orders_done": 65,
+   "on_time": 57,
+   "late_days": 21,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 68.7,
+   "open_orders": 18
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 247,
+  "replan_ms_max": 1440,
+  "top_late": [
+   {
+    "order": "O0006",
+    "product": "SM900",
+    "qty": 370,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 180,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0043",
+    "product": "GW300",
+    "qty": 330,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 440,
+    "due": 7,
+    "done": 14,
+    "days": 7,
+    "penalty": 1750,
+    "rush": false
+   },
+   {
+    "order": "O0057",
+    "product": "GW300",
+    "qty": 510,
+    "due": 20,
+    "done": null,
+    "days": 6,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "GW300",
+    "qty": 450,
+    "due": 21,
+    "done": null,
+    "days": 5,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "GW300",
+    "qty": 200,
+    "due": 8,
+    "done": 11,
+    "days": 3,
+    "penalty": 900,
+    "rush": false
+   },
+   {
+    "order": "O0017",
+    "product": "GW300",
+    "qty": 310,
+    "due": 10,
+    "done": 14,
+    "days": 4,
+    "penalty": 600,
+    "rush": false
+   }
+  ],
+  "facts": 19,
+  "pending": 5
+ },
+ {
+  "scenario": "gen37",
+  "mode": "no_messages",
+  "total": 78422.88,
+  "cost": {
+   "late_penalty": 46650.0,
+   "overtime": 1080.0,
+   "expedite": 27375.0,
+   "holding": 3317.88,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 83,
+   "orders_done": 52,
+   "on_time": 47,
+   "late_days": 21,
+   "shortage_events": 31,
+   "shortage_units": 7071,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 56.6,
+   "open_orders": 31
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 244,
+  "replan_ms_max": 1208,
+  "top_late": [
+   {
+    "order": "O0082",
+    "product": "SM900",
+    "qty": 280,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 18000,
+    "rush": true
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 440,
+    "due": 7,
+    "done": null,
+    "days": 19,
+    "penalty": 4750,
+    "rush": false
+   },
+   {
+    "order": "O0006",
+    "product": "SM900",
+    "qty": 370,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 180,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "GW300",
+    "qty": 400,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 2800,
+    "rush": false
+   },
+   {
+    "order": "O0036",
+    "product": "GW300",
+    "qty": 250,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 2500,
+    "rush": false
+   },
+   {
+    "order": "O0043",
+    "product": "GW300",
+    "qty": 330,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "GW300",
+    "qty": 200,
+    "due": 8,
+    "done": 14,
+    "days": 6,
+    "penalty": 1800,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "gen37",
+  "mode": "no_reliability",
+  "total": 42776.31,
+  "cost": {
+   "late_penalty": 26800.0,
+   "overtime": 0.0,
+   "expedite": 13000.0,
+   "holding": 2976.31,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 83,
+   "orders_done": 64,
+   "on_time": 57,
+   "late_days": 24,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 68.7,
+   "open_orders": 19
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 218,
+  "replan_ms_max": 1401,
+  "top_late": [
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 440,
+    "due": 7,
+    "done": null,
+    "days": 19,
+    "penalty": 4750,
+    "rush": false
+   },
+   {
+    "order": "O0006",
+    "product": "SM900",
+    "qty": 370,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 180,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0017",
+    "product": "GW300",
+    "qty": 310,
+    "due": 10,
+    "done": null,
+    "days": 16,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0025",
+    "product": "GW300",
+    "qty": 200,
+    "due": 8,
+    "done": 16,
+    "days": 8,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "GW300",
+    "qty": 400,
+    "due": 12,
+    "done": 22,
+    "days": 10,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0043",
+    "product": "GW300",
+    "qty": 330,
+    "due": 16,
+    "done": null,
+    "days": 10,
+    "penalty": 2000,
+    "rush": false
+   },
+   {
+    "order": "O0082",
+    "product": "SM900",
+    "qty": 280,
+    "due": 14,
+    "done": 15,
+    "days": 1,
+    "penalty": 1500,
+    "rush": true
+   }
+  ],
+  "facts": 19,
+  "pending": 5
+ },
+ {
+  "scenario": "gen41",
+  "mode": "baseline",
+  "total": 40020.05,
+  "cost": {
+   "late_penalty": 38900.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 1120.05,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 77,
+   "orders_done": 48,
+   "on_time": 34,
+   "late_days": 69,
+   "shortage_events": 2,
+   "shortage_units": 28,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 44.7,
+   "open_orders": 28
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 0,
+  "top_late": [
+   {
+    "order": "O0077",
+    "product": "SM900",
+    "qty": 250,
+    "due": 7,
+    "done": 16,
+    "days": 9,
+    "penalty": 9000,
+    "rush": true
+   },
+   {
+    "order": "O0034",
+    "product": "GW300",
+    "qty": 380,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 3750,
+    "rush": false
+   },
+   {
+    "order": "O0002",
+    "product": "SM900",
+    "qty": 280,
+    "due": 6,
+    "done": 16,
+    "days": 10,
+    "penalty": 2500,
+    "rush": false
+   },
+   {
+    "order": "O0030",
+    "product": "SM900",
+    "qty": 430,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 2400,
+    "rush": false
+   },
+   {
+    "order": "O0037",
+    "product": "GW300",
+    "qty": 340,
+    "due": 15,
+    "done": null,
+    "days": 11,
+    "penalty": 2200,
+    "rush": false
+   },
+   {
+    "order": "O0011",
+    "product": "SM900",
+    "qty": 300,
+    "due": 11,
+    "done": 25,
+    "days": 14,
+    "penalty": 2100,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "SM900",
+    "qty": 200,
+    "due": 14,
+    "done": null,
+    "days": 12,
+    "penalty": 1800,
+    "rush": false
+   },
+   {
+    "order": "O0043",
+    "product": "SM900",
+    "qty": 350,
+    "due": 19,
+    "done": null,
+    "days": 7,
+    "penalty": 1750,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "gen41",
+  "mode": "planner",
+  "total": 11204.55,
+  "cost": {
+   "late_penalty": 3050.0,
+   "overtime": 0.0,
+   "expedite": 5500.0,
+   "holding": 2654.55,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 77,
+   "orders_done": 65,
+   "on_time": 58,
+   "late_days": 17,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 76.3,
+   "open_orders": 11
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 136,
+  "replan_ms_max": 698,
+  "top_late": [
+   {
+    "order": "O0011",
+    "product": "SM900",
+    "qty": 300,
+    "due": 11,
+    "done": 15,
+    "days": 4,
+    "penalty": 600,
+    "rush": false
+   },
+   {
+    "order": "O0030",
+    "product": "SM900",
+    "qty": 430,
+    "due": 14,
+    "done": 17,
+    "days": 3,
+    "penalty": 600,
+    "rush": false
+   },
+   {
+    "order": "O0037",
+    "product": "GW300",
+    "qty": 340,
+    "due": 15,
+    "done": 18,
+    "days": 3,
+    "penalty": 600,
+    "rush": false
+   },
+   {
+    "order": "O0001",
+    "product": "SM900",
+    "qty": 310,
+    "due": 4,
+    "done": 6,
+    "days": 2,
+    "penalty": 400,
+    "rush": false
+   },
+   {
+    "order": "O0012",
+    "product": "SM900",
+    "qty": 210,
+    "due": 6,
+    "done": 8,
+    "days": 2,
+    "penalty": 300,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "SM900",
+    "qty": 200,
+    "due": 14,
+    "done": 16,
+    "days": 2,
+    "penalty": 300,
+    "rush": false
+   },
+   {
+    "order": "O0002",
+    "product": "SM900",
+    "qty": 280,
+    "due": 6,
+    "done": 7,
+    "days": 1,
+    "penalty": 250,
+    "rush": false
+   }
+  ],
+  "facts": 20,
+  "pending": 2
+ },
+ {
+  "scenario": "gen41",
+  "mode": "no_messages",
+  "total": 11697.95,
+  "cost": {
+   "late_penalty": 6950.0,
+   "overtime": 0.0,
+   "expedite": 1875.0,
+   "holding": 2872.95,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 77,
+   "orders_done": 63,
+   "on_time": 53,
+   "late_days": 37,
+   "shortage_events": 2,
+   "shortage_units": 251,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 69.7,
+   "open_orders": 13
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 144,
+  "replan_ms_max": 731,
+  "top_late": [
+   {
+    "order": "O0034",
+    "product": "GW300",
+    "qty": 380,
+    "due": 11,
+    "done": 16,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   },
+   {
+    "order": "O0011",
+    "product": "SM900",
+    "qty": 300,
+    "due": 11,
+    "done": 19,
+    "days": 8,
+    "penalty": 1200,
+    "rush": false
+   },
+   {
+    "order": "O0038",
+    "product": "SM900",
+    "qty": 200,
+    "due": 14,
+    "done": 20,
+    "days": 6,
+    "penalty": 900,
+    "rush": false
+   },
+   {
+    "order": "O0001",
+    "product": "SM900",
+    "qty": 310,
+    "due": 4,
+    "done": 8,
+    "days": 4,
+    "penalty": 800,
+    "rush": false
+   },
+   {
+    "order": "O0030",
+    "product": "SM900",
+    "qty": 430,
+    "due": 14,
+    "done": 17,
+    "days": 3,
+    "penalty": 600,
+    "rush": false
+   },
+   {
+    "order": "O0037",
+    "product": "GW300",
+    "qty": 340,
+    "due": 15,
+    "done": 18,
+    "days": 3,
+    "penalty": 600,
+    "rush": false
+   },
+   {
+    "order": "O0002",
+    "product": "SM900",
+    "qty": 280,
+    "due": 6,
+    "done": 8,
+    "days": 2,
+    "penalty": 500,
+    "rush": false
+   },
+   {
+    "order": "O0047",
+    "product": "GW300",
+    "qty": 280,
+    "due": 20,
+    "done": 22,
+    "days": 2,
+    "penalty": 500,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "gen41",
+  "mode": "no_reliability",
+  "total": 12205.9,
+  "cost": {
+   "late_penalty": 7600.0,
+   "overtime": 0.0,
+   "expedite": 1875.0,
+   "holding": 2730.9,
+   "waste": 0.0,
+   "obsolete": 0.0
+  },
+  "kpi": {
+   "orders_total": 77,
+   "orders_done": 63,
+   "on_time": 52,
+   "late_days": 36,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 68.4,
+   "open_orders": 13
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 169,
+  "replan_ms_max": 678,
+  "top_late": [
+   {
+    "order": "O0034",
+    "product": "GW300",
+    "qty": 380,
+    "due": 11,
+    "done": 16,
+    "days": 5,
+    "penalty": 1250,
+    "rush": false
+   },
+   {
+    "order": "O0011",
+    "product": "SM900",
+    "qty": 300,
+    "due": 11,
+    "done": 18,
+    "days": 7,
+    "penalty": 1050,
+    "rush": false
+   },
+   {
+    "order": "O0077",
+    "product": "SM900",
+    "qty": 250,
+    "due": 7,
+    "done": 8,
+    "days": 1,
+    "penalty": 1000,
+    "rush": true
+   },
+   {
+    "order": "O0038",
+    "product": "SM900",
+    "qty": 200,
+    "due": 14,
+    "done": 20,
+    "days": 6,
+    "penalty": 900,
+    "rush": false
+   },
+   {
+    "order": "O0037",
+    "product": "GW300",
+    "qty": 340,
+    "due": 15,
+    "done": 19,
+    "days": 4,
+    "penalty": 800,
+    "rush": false
+   },
+   {
+    "order": "O0030",
+    "product": "SM900",
+    "qty": 430,
+    "due": 14,
+    "done": 17,
+    "days": 3,
+    "penalty": 600,
+    "rush": false
+   },
+   {
+    "order": "O0002",
+    "product": "SM900",
+    "qty": 280,
+    "due": 6,
+    "done": 8,
+    "days": 2,
+    "penalty": 500,
+    "rush": false
+   },
+   {
+    "order": "O0047",
+    "product": "GW300",
+    "qty": 280,
+    "due": 20,
+    "done": 22,
+    "days": 2,
+    "penalty": 500,
+    "rush": false
+   }
+  ],
+  "facts": 20,
+  "pending": 2
+ },
+ {
+  "scenario": "gen59",
+  "mode": "baseline",
+  "total": 77783.38,
+  "cost": {
+   "late_penalty": 76450.0,
+   "overtime": 0.0,
+   "expedite": 0.0,
+   "holding": 1333.38,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 81,
+   "orders_done": 47,
+   "on_time": 26,
+   "late_days": 79,
+   "shortage_events": 15,
+   "shortage_units": 5260,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 32.5,
+   "open_orders": 33
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 0,
+  "replan_ms_max": 1,
+  "top_late": [
+   {
+    "order": "O0079",
+    "product": "GW300",
+    "qty": 280,
+    "due": 8,
+    "done": 21,
+    "days": 13,
+    "penalty": 15600,
+    "rush": true
+   },
+   {
+    "order": "O0081",
+    "product": "GW300",
+    "qty": 420,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 15600,
+    "rush": true
+   },
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 420,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0080",
+    "product": "LD200",
+    "qty": 420,
+    "due": 22,
+    "done": null,
+    "days": 4,
+    "penalty": 4000,
+    "rush": true
+   },
+   {
+    "order": "O0017",
+    "product": "GW300",
+    "qty": 250,
+    "due": 8,
+    "done": 21,
+    "days": 13,
+    "penalty": 3900,
+    "rush": false
+   },
+   {
+    "order": "O0016",
+    "product": "GW300",
+    "qty": 440,
+    "due": 11,
+    "done": 22,
+    "days": 11,
+    "penalty": 3300,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 230,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 3250,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "SM900",
+    "qty": 510,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 2800,
+    "rush": false
+   }
+  ],
+  "facts": null,
+  "pending": null
+ },
+ {
+  "scenario": "gen59",
+  "mode": "planner",
+  "total": 28467.78,
+  "cost": {
+   "late_penalty": 15950.0,
+   "overtime": 360.0,
+   "expedite": 9125.0,
+   "holding": 3032.78,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 81,
+   "orders_done": 67,
+   "on_time": 60,
+   "late_days": 11,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 75.0,
+   "open_orders": 13
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 204,
+  "replan_ms_max": 853,
+  "top_late": [
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 420,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 230,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 3250,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "SM900",
+    "qty": 510,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 2800,
+    "rush": false
+   },
+   {
+    "order": "O0016",
+    "product": "GW300",
+    "qty": 440,
+    "due": 11,
+    "done": 16,
+    "days": 5,
+    "penalty": 1500,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "SM900",
+    "qty": 370,
+    "due": 17,
+    "done": null,
+    "days": 9,
+    "penalty": 1350,
+    "rush": false
+   },
+   {
+    "order": "O0079",
+    "product": "GW300",
+    "qty": 280,
+    "due": 8,
+    "done": 9,
+    "days": 1,
+    "penalty": 1200,
+    "rush": true
+   },
+   {
+    "order": "O0010",
+    "product": "SM900",
+    "qty": 180,
+    "due": 3,
+    "done": 4,
+    "days": 1,
+    "penalty": 300,
+    "rush": false
+   },
+   {
+    "order": "O0017",
+    "product": "GW300",
+    "qty": 250,
+    "due": 8,
+    "done": 9,
+    "days": 1,
+    "penalty": 300,
+    "rush": false
+   }
+  ],
+  "facts": 20,
+  "pending": 3
+ },
+ {
+  "scenario": "gen59",
+  "mode": "no_messages",
+  "total": 34918.4,
+  "cost": {
+   "late_penalty": 21150.0,
+   "overtime": 1080.0,
+   "expedite": 9125.0,
+   "holding": 3563.4,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 81,
+   "orders_done": 58,
+   "on_time": 48,
+   "late_days": 24,
+   "shortage_events": 28,
+   "shortage_units": 6915,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 60.0,
+   "open_orders": 22
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 209,
+  "replan_ms_max": 1083,
+  "top_late": [
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 420,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 230,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 3250,
+    "rush": false
+   },
+   {
+    "order": "O0016",
+    "product": "GW300",
+    "qty": 440,
+    "due": 11,
+    "done": 21,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "SM900",
+    "qty": 510,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 2800,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "SM900",
+    "qty": 370,
+    "due": 17,
+    "done": null,
+    "days": 9,
+    "penalty": 1350,
+    "rush": false
+   },
+   {
+    "order": "O0040",
+    "product": "SB100",
+    "qty": 360,
+    "due": 18,
+    "done": 23,
+    "days": 5,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0053",
+    "product": "GW300",
+    "qty": 240,
+    "due": 22,
+    "done": null,
+    "days": 4,
+    "penalty": 1000,
+    "rush": false
+   },
+   {
+    "order": "O0057",
+    "product": "GW300",
+    "qty": 280,
+    "due": 22,
+    "done": null,
+    "days": 4,
+    "penalty": 800,
+    "rush": false
+   }
+  ],
+  "facts": 0,
+  "pending": 0
+ },
+ {
+  "scenario": "gen59",
+  "mode": "no_reliability",
+  "total": 28836.11,
+  "cost": {
+   "late_penalty": 19950.0,
+   "overtime": 360.0,
+   "expedite": 5500.0,
+   "holding": 3026.11,
+   "waste": 0.0,
+   "obsolete": 0
+  },
+  "kpi": {
+   "orders_total": 81,
+   "orders_done": 67,
+   "on_time": 60,
+   "late_days": 18,
+   "shortage_events": 0,
+   "shortage_units": 0,
+   "idle_minutes_lost": 0,
+   "on_time_pct": 75.0,
+   "open_orders": 13
+  },
+  "invalid_plans": 0,
+  "replan_ms_avg": 199,
+  "replan_ms_max": 757,
+  "top_late": [
+   {
+    "order": "O0034",
+    "product": "SM900",
+    "qty": 420,
+    "due": 11,
+    "done": null,
+    "days": 15,
+    "penalty": 4500,
+    "rush": false
+   },
+   {
+    "order": "O0081",
+    "product": "GW300",
+    "qty": 420,
+    "due": 13,
+    "done": 16,
+    "days": 3,
+    "penalty": 3600,
+    "rush": true
+   },
+   {
+    "order": "O0026",
+    "product": "SM900",
+    "qty": 230,
+    "due": 13,
+    "done": null,
+    "days": 13,
+    "penalty": 3250,
+    "rush": false
+   },
+   {
+    "order": "O0016",
+    "product": "GW300",
+    "qty": 440,
+    "due": 11,
+    "done": 21,
+    "days": 10,
+    "penalty": 3000,
+    "rush": false
+   },
+   {
+    "order": "O0033",
+    "product": "SM900",
+    "qty": 510,
+    "due": 12,
+    "done": null,
+    "days": 14,
+    "penalty": 2800,
+    "rush": false
+   },
+   {
+    "order": "O0050",
+    "product": "SM900",
+    "qty": 370,
+    "due": 17,
+    "done": null,
+    "days": 9,
+    "penalty": 1350,
+    "rush": false
+   },
+   {
+    "order": "O0010",
+    "product": "SM900",
+    "qty": 180,
+    "due": 3,
+    "done": 4,
+    "days": 1,
+    "penalty": 300,
+    "rush": false
+   },
+   {
+    "order": "O0014",
+    "product": "SM900",
+    "qty": 500,
+    "due": 7,
+    "done": 8,
+    "days": 1,
+    "penalty": 300,
+    "rush": false
+   }
+  ],
+  "facts": 20,
+  "pending": 3
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "planners": 40,
+ "events": 20,
+ "state_requests": 1384,
+ "state_ms_p50": 2.2,
+ "state_ms_p95": 64.2,
+ "state_ms_max": 174.6,
+ "errors": 0,
+ "replans_caused": 11,
+ "coalesced": 11,
+ "replan_ms_p50": 380,
+ "replan_ms_p95": 444,
+ "fallbacks": 0
+}
