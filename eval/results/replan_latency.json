@@ -1,16 +1,18 @@
 {
+ "ai_parser": "gpt-6-luna",
  "samples": [
-  754,
-  801,
-  772,
-  710,
-  683,
-  700,
-  714,
-  856
+  1815,
+  1706,
+  2223,
+  1994,
+  1404,
+  1400,
+  1494,
+  1493
  ],
- "p50_ms": 754,
- "max_ms": 856,
- "target_ms": 2000,
- "met": true
+ "p50_ms": 1600,
+ "max_ms": 2223,
+ "target_ms": 5000,
+ "met": true,
+ "measured": "2026-12-09, Windows laptop, OpenAI gpt-6-luna"
 }

@@ -104,13 +104,20 @@ is less costly because the briefing's station status corrects today every day.
 | Measure | Result | Target |
 | --- | --- | --- |
 | Full replan (engine), per day, 7 scenarios | 140 to 290 ms average, 1.4 s worst | < 2 s |
-| Message arrives → new plan on dashboards (service, 8 samples) | **0.75 s median, 0.86 s max** | **< 2 s (rules)**, < 5 s with LLM |
+| Message arrives → new plan on dashboards, **AI on** (gpt-6-luna, Windows laptop, 8 samples) | **1.6 s median, 2.2 s max** | **< 5 s with the LLM** |
+| Message arrives → new plan on dashboards, rule parser (Linux, 8 samples) | 0.75 s median, 0.86 s max | < 2 s (rules) |
 | Dashboard read with 40 planners polling + 20-event burst | 2.2 ms median, 64 ms p95, 0 errors | < 300 ms p95 |
 | Replans caused by a 20-event burst | 11 (debounce 0.4 s) | fewer than events |
 
-With the LLM on, a message takes about 0.5 to 0.6 s to parse (measured above), so the message-to-plan time is
-estimated at about 1.3 s, still inside the 2 s target; the end-to-end figure in the table above was measured with
-the rule parser. Calls are cached per message, so a replan without new messages never waits for the model.
+With the AI on, the 1.6 s is roughly: 0.4 s debounce, 0.5 to 0.6 s for the model to read the message (measured in
+section 4) and about 0.6 to 1 s to replan to Day 25. Measured on 9 December 2026 with `eval/replan_latency.py`,
+which times the first published plan that contains each test message. 7 of 8 samples were also under 2 s. Calls are
+cached per message, so a replan without new messages never waits for the model.
+
+Two problems were found and fixed while measuring. On Windows, Python tried `localhost` as IPv6 first while both
+servers listen on IPv4, adding about 2 s per request (about 5 s per replan); every connection now uses `127.0.0.1`.
+The first version of the latency script also counted follow-up replans (from the 3 s inbox poll) as answers to the
+next message, giving impossible 30 to 270 ms samples; it now matches each plan to its message.
 
 ## 6. Error analysis: where the remaining cost comes from
 
@@ -136,6 +143,5 @@ the rule parser. Calls are cached per message, so a replan without new messages 
 
 ## 7. Not yet measured
 
-* End-to-end message-to-plan time with the LLM switched on (estimated at about 1.3 s above, not yet measured).
 * Behaviour on the unseen test day's real wording. The rule fallback, the review queue and the daily status check
   limit the damage if parsing is wrong.
