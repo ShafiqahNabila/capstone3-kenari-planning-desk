@@ -16,7 +16,7 @@ flowchart LR
   A[Simulator: new day or event] -->|SSE + poll| B[Planner service queue<br/>debounce 0.4 s]
   B --> C[Read briefing + inbox]
   C --> D[Screen message<br/>guard.py]
-  D --> E[Parse: Claude Haiku<br/>tool schema + validation]
+  D --> E[Parse: LLM, OpenAI or Claude<br/>tool schema + validation]
   E -->|fails / no key| F[Rule parser]
   E --> G[Facts store<br/>persists across days]
   F --> G
@@ -49,7 +49,7 @@ commits the latest plan shortly before the end so the factory never runs idle).
 
 | Job | Who | Why |
 | --- | --- | --- |
-| Reading free-text messages (English + Malay, vague, relative dates) | **AI** (Claude Haiku 5.5, structured tool output) | Open-ended language; the held-out test showed a rule parser misses new phrasings (82% field accuracy first time) |
+| Reading free-text messages (English + Malay, vague, relative dates) | **AI** (gpt-6-luna or Claude Haiku 5.5, structured tool output) | Open-ended language; the held-out test showed a rule parser misses new phrasings (82% field accuracy first time) |
 | Checking every parsed fact | Code | Codes must exist, days must be plausible, removed parts must be in the BOM. Invalid output is retried once with the errors, then the rule parser is used |
 | Cross-check | Code | Rule parser runs on every message too; disagreement lowers confidence and flags the fact |
 | Turning facts into capacity, arrivals, BOMs | Code | Exact arithmetic; uncertainty handled by explicit policy (hedged repair estimates get +0.5 day) |
@@ -120,6 +120,8 @@ Every login, replan, approval and commit is in the audit trail.
 
 ## 9. AI harness
 
+* Works with OpenAI (gpt-6-luna) or Anthropic (Claude Haiku 5.5): whichever API key is set. Both go through the
+  same schema, validation, repair, cache, tracing and fallback; only the call itself differs (`OpenAIAdapter`).
 * Prompt in `planner/prompts/parse_v1.md`; version = file name + content hash, written to every trace.
 * Tool call `record_facts` with a JSON schema; pydantic + master-data validation; one repair turn that shows the
   model its validation errors; then rule fallback.

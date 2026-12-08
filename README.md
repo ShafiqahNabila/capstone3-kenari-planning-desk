@@ -3,8 +3,8 @@
 **A production and material planner for a simulated electronics factory.** Each working day it reads the factory's
 status and inbox messages, then decides what each of the six stations produces, which materials to buy, and where
 to use overtime or expediting. The messages arrive as WhatsApp chats, emails and machine alerts, in English and
-Malay. A planner reviews each decision on a web dashboard. A language model (Claude) only turns messages into
-structured facts. Every production and purchasing decision is made by deterministic Python code that can be
+Malay. A planner reviews each decision on a web dashboard. A language model (OpenAI's gpt-6-luna or Anthropic's
+Claude Haiku 5.5, whichever API key you provide) only turns messages into structured facts. Every production and purchasing decision is made by deterministic Python code that can be
 checked and repeated.
 
 Built for Capstone 3. The factory is Kenari Electronics Sdn Bhd, a fictional contract manufacturer. It is played
@@ -66,7 +66,7 @@ When a message arrives mid-day, the whole loop re-runs and the dashboard shows t
 - Switching off message reading raises the planner's cost by 40%, which is the evidence for the AI step.
 - All 10 prompt-injection attempts in testing were caught, and none changed the plan.
 - From a message arriving to a new plan on the dashboard: 0.75 s median, 0.86 s worst.
-- AI cost: about $0.02 per 25-day scenario on Claude Haiku 5.5.
+- AI cost: about $0.02 per 25-day scenario on gpt-6-luna or Claude Haiku 5.5 (both $0.10 / $0.50 per million tokens).
 
 Full method, ablations and error analysis are in [docs/EVALUATION.md](docs/EVALUATION.md).
 
@@ -77,12 +77,12 @@ flowchart LR
   D[Planner dashboard<br/>browser] <-->|HTTPS + live updates| S[Planner service<br/>Flask, port 8095]
   S <-->|briefing, plans, events| F[Factory simulator<br/>Flask, port 8090]
   S --> L[planner library]
-  L <-->|message in, facts out| C[Claude API<br/>Haiku 5.5]
+  L <-->|message in, facts out| C[LLM API<br/>gpt-6-luna or Claude Haiku 5.5]
 ```
 
 | Part | Done by | Why |
 | --- | --- | --- |
-| Reading messages | Claude, with a fixed output schema | Open-ended language, mixed English and Malay |
+| Reading messages | An LLM (OpenAI or Claude), with a fixed output schema | Open-ended language, mixed English and Malay |
 | Checking each fact against master data, cross-checking with a rule parser | Code | Stops invented codes and impossible dates |
 | Capacity, arrivals, purchasing, sequencing, overtime, expediting | Code | Must be exact, fast and repeatable |
 | Explanations | Code writes every number | A planner must be able to trust each figure |
@@ -139,8 +139,16 @@ python service/app.py                       # prints three login tokens
 Open http://localhost:8095 and sign in with the **planner** token. Click **Commit Day 1 plan** to advance a day,
 or switch on **Autopilot**.
 
-To use the AI parser, set `ANTHROPIC_API_KEY` before starting the service (never commit it). Without a key the
-rule parser is used and everything else works the same.
+To use the AI parser, set **one** API key in the window where you start the service (never commit it):
+
+```bash
+set OPENAI_API_KEY=sk-...           # Windows Command Prompt (OpenAI, model gpt-6-luna)
+export OPENAI_API_KEY=sk-...        # macOS / Linux
+# or ANTHROPIC_API_KEY=sk-ant-...   # Anthropic, model claude-haiku-5-5
+```
+
+The service picks whichever key is set (`LLM_PROVIDER=openai|anthropic` forces one; `LLM_MODEL` overrides the
+model). Without a key the rule parser is used and everything else works the same.
 
 Docker alternative: `docker compose up --build` (simulator on 8090, planner on 8095).
 
@@ -168,7 +176,8 @@ python tests/test_llm_harness.py              # AI harness tests with a fake mod
 
 ```
 planner/     planning engine (engine.py), simulator copy and optimiser (model.py), purchasing (mrp.py),
-             memory and beliefs (world.py), Claude parser (llm.py), rule parser, injection guard, fallback plan
+             memory and beliefs (world.py), LLM parser for OpenAI or Claude (llm.py), rule parser, injection guard,
+             fallback plan
 service/     Flask API, auth, queue, live updates, and the dashboard (service/static)
 eval/        scenario generator, evaluation, parser accuracy, load and latency tests, results/
 tools/       demo driver and snapshot builder
@@ -178,6 +187,6 @@ docs/        design, evaluation and cost documents
 
 ## Known limits
 
-- The Claude parser's accuracy has been tested only with a fake model so far. Run `python eval/eval_parser.py --llm`
+- The LLM parser's accuracy has been tested only with simulated responses so far. Run `python eval/eval_parser.py --llm`
   with a key to measure it. The rule parser scored 82% exact fields on wording it had never seen.
 - Most remaining cost is late penalty on orders waiting for 14 to 15-day overseas parts.

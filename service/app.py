@@ -44,7 +44,7 @@ SUBMIT_MARGIN_S = float(os.getenv("SUBMIT_MARGIN_S", "4"))
 POLL_S = float(os.getenv("POLL_S", "3"))
 DEBOUNCE_S = float(os.getenv("DEBOUNCE_S", "0.4"))     # gather a burst of events into one replan
 APPROVAL_MODE = os.getenv("APPROVAL_MODE", "auto")         # auto | strict
-LLM_MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+LLM_MODEL = os.getenv("LLM_MODEL") or None              # default: claude-haiku-5-5 or gpt-6-luna, by provider
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), "static"), static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
@@ -178,7 +178,8 @@ class Service:
         if self.engine is None or self.reset_flag or (self.day is not None and b["day"] < self.day):
             self.M = Master(self.sim.master())
             llm = None
-            if os.getenv("ANTHROPIC_API_KEY"):
+            from planner.llm import pick_provider
+            if pick_provider():
                 try:
                     from planner.llm import LLMParser
                     llm = LLMParser(self.M, model=LLM_MODEL, last_day=b.get("last_day", 25))
@@ -189,7 +190,7 @@ class Service:
             self.scenario = (self.sim.report() or {}).get("scenario")
             self.load_memory(b)
             self.reset_flag = False
-            self.log("system", "engine started", f"LLM parser: {'on (' + LLM_MODEL + ')' if llm else 'off (rule parser)'}")
+            self.log("system", "engine started", f"LLM parser: {'on (' + llm.provider + ', ' + llm.model + ')' if llm else 'off (rule parser)'}")
 
     # ---- memory survives restarts (the simulator only shows each message on the day it arrives)
     MEM = os.path.join(os.path.dirname(__file__), "data", "memory.pkl")
@@ -460,7 +461,7 @@ def state():
                                                                                   ms=v["timing_ms"]["total"], fallback=v.get("fallback", False)) for v in S.versions],
                                    committed=S.committed.get(S.day), committed_days=sorted(S.committed), messages=msgs,
                                    autopilot=S.autopilot, approval_mode=APPROVAL_MODE,
-                                   llm=dict(on=bool(S.engine and S.engine.llm), model=LLM_MODEL, usage=S.engine.llm.usage if S.engine and S.engine.llm else None)),
+                                   llm=dict(on=bool(S.engine and S.engine.llm), model=S.engine.llm.model if S.engine and S.engine.llm else None, usage=S.engine.llm.usage if S.engine and S.engine.llm else None)),
                               default=str)
             S.state_cache = (key, body)
     etag = hashlib.md5(body.encode()).hexdigest()

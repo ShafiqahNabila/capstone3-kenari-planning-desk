@@ -1,7 +1,7 @@
 """Message-parsing accuracy against ground truth (the simulator events behind each message).
 
     python eval/eval_parser.py                  # rule parser
-    python eval/eval_parser.py --llm            # LLM parser (needs ANTHROPIC_API_KEY), rules as fallback
+    python eval/eval_parser.py --llm            # LLM parser (needs OPENAI_API_KEY or ANTHROPIC_API_KEY), rules as fallback
 
 Runs every message through the same pipeline the planner uses (guard -> parser -> validation) and scores:
   kind accuracy, exact key-field accuracy, injection detection, hallucinations (facts that are not supported:
@@ -123,6 +123,7 @@ if __name__ == "__main__":
     if a.llm:
         from planner.llm import LLMParser
         llm = LLMParser(M)
+        print(f"AI parser: {llm.provider} / {llm.model}")
     sets = {"practice": practice_truth(os.path.join(ROOT, "simulator", "scenarios", "practice1.json")) + practice_truth(os.path.join(ROOT, "simulator", "scenarios", "practice2.json"))}
     gen = json.load(open(os.path.join(ROOT, "eval", "parse_truth_generated.json")))
     sets["unseen_generated"] = [c for v in gen.values() for c in v]

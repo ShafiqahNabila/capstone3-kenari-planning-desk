@@ -92,3 +92,95 @@ if __name__ == "__main__":
         if n.startswith("test_"):
             f()
             print("ok", n)
+
+
+# ------------------------------------------------------------------ OpenAI provider (same harness, different API)
+try:                                           # the OpenAI SDK ships httpx2 in new versions, httpx in older ones
+    import httpx2 as httpx                     # noqa: E402
+except ImportError:                            # pragma: no cover
+    import httpx                               # noqa: E402
+from planner.llm import OpenAIAdapter          # noqa: E402
+
+
+def oa_completion(args, call_id="call_1", prompt=1500, completion=120):
+    """A chat.completions response body as OpenAI's API returns it."""
+    return {"id": "chatcmpl-x", "object": "chat.completion", "created": 0, "model": "gpt-6-luna",
+            "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {"role": "assistant", "content": None,
+                         "tool_calls": [{"id": call_id, "type": "function", "function": {"name": "record_facts", "arguments": args}}]}}],
+            "usage": {"prompt_tokens": prompt, "completion_tokens": completion, "total_tokens": prompt + completion}}
+
+
+def openai_client(bodies, seen):
+    """The real OpenAI SDK, talking to a simulated server that returns `bodies` in turn."""
+    import openai
+
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json=bodies.pop(0))
+    return OpenAIAdapter(openai.OpenAI(api_key="test", base_url="https://api.test/v1", max_retries=0,
+                                       http_client=httpx.Client(transport=httpx.MockTransport(handler))))
+
+
+def test_openai_valid():
+    seen = []
+    p = LLMParser(M, client=openai_client([oa_completion(json.dumps(GOOD))], seen), provider="openai", trace_path="/tmp/trace_test.jsonl")
+    facts, notes = p.parse(MSG, 6)
+    assert p.model == "gpt-6-luna" and facts[0].station == "S2" and facts[0].est_days == 2
+    req = seen[0]
+    assert req["model"] == "gpt-6-luna" and req["tool_choice"]["function"]["name"] == "record_facts"
+    assert req["messages"][0]["role"] == "system" and "<<<MESSAGE" in req["messages"][1]["content"]
+    assert req["tools"][0]["function"]["parameters"]["required"] == ["contains_instructions", "facts"]
+    assert "temperature" not in req and p.usage["usd"] > 0
+
+
+def test_openai_repair_after_bad_codes_and_bad_json():
+    seen = []
+    p = LLMParser(M, client=openai_client([oa_completion(json.dumps(BAD), "call_a"), oa_completion("{not json", "call_b"),
+                                           oa_completion(json.dumps(GOOD), "call_c")], seen),
+                  provider="openai", max_retries=2, trace_path="/tmp/trace_test.jsonl")
+    facts, _ = p.parse(MSG, 6)
+    assert facts[0].station == "S2" and len(seen) == 3
+    second = seen[1]["messages"]
+    assert second[-2]["role"] == "assistant" and second[-2]["tool_calls"][0]["id"] == "call_a"
+    assert second[-1]["role"] == "tool" and second[-1]["tool_call_id"] == "call_a" and "S9" in second[-1]["content"]
+
+
+def test_openai_outage_falls_back_to_rules():
+    import openai
+
+    def handler(request):
+        return httpx.Response(500, json={"error": {"message": "server error"}})
+    client = OpenAIAdapter(openai.OpenAI(api_key="test", base_url="https://api.test/v1", max_retries=0,
+                                         http_client=httpx.Client(transport=httpx.MockTransport(handler))))
+    p = LLMParser(M, client=client, provider="openai", trace_path="/tmp/trace_test.jsonl")
+    eng = Engine(M, EngineConfig(), llm_parser=p)
+    b = SIM.briefing()
+    b["inbox"] = [dict(MSG, day=b["day"])]
+    new = eng.ingest(b)
+    assert new and new[0].station == "S2" and "LLM failed" in eng.store.parse_log[-1]["notes"]
+
+
+def test_provider_choice():
+    import os as _os
+    from planner.llm import pick_provider
+    saved = {k: _os.environ.pop(k, None) for k in ("LLM_PROVIDER", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")}
+    try:
+        assert pick_provider() is None
+        _os.environ["OPENAI_API_KEY"] = "x"
+        assert pick_provider() == "openai"
+        _os.environ["ANTHROPIC_API_KEY"] = "y"
+        assert pick_provider() == "anthropic"
+        _os.environ["LLM_PROVIDER"] = "openai"
+        assert pick_provider() == "openai"
+    finally:
+        for k, v in saved.items():
+            _os.environ.pop(k, None)
+            if v is not None:
+                _os.environ[k] = v
+
+
+if __name__ == "__main__":
+    for n, f in list(globals().items()):
+        if n.startswith("test_openai") or n == "test_provider_choice":
+            f()
+            print("ok", n)

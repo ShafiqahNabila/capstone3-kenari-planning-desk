@@ -1,4 +1,4 @@
-"""AI harness for message parsing (and optional explanation wording).
+"""AI harness for message parsing (and optional explanation wording). Works with Claude or OpenAI models.
 
   * prompt from a versioned file (prompts/parse_v1.md); version + hash recorded on every call
   * structured output through a forced tool call with a JSON schema, then pydantic + master-data validation
@@ -21,11 +21,19 @@ from .facts import Fact, validate_fact
 from .guard import wrap_untrusted
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PRICES = {  # USD per million tokens (platform.claude.com/docs/en/about-claude/pricing, Dec 2026)
+PRICES = {  # USD per million tokens, input / output (Anthropic and OpenAI pricing pages, Dec 2026)
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
+    "gpt-6-luna": (0.10, 0.50),
+    "gpt-5.6-luna": (0.20, 1.20),
+    "gpt-6.1-terra": (1.00, 5.00),
+    "gpt-5-nano": (0.05, 0.40),
+    "gpt-5-mini": (0.25, 2.00),
+    "gpt-4.1-mini": (0.40, 1.60),
+    "gpt-4o-mini": (0.15, 0.60),
 }
+DEFAULT_MODEL = {"anthropic": "claude-haiku-5-5", "openai": "gpt-6-luna"}
 FACT_PROPS = {
     "kind": {"type": "string", "enum": ["breakdown", "past_loss", "supplier_delay", "ecn", "quality_hold", "yield_drop", "order_change", "new_order", "info"]},
     "summary": {"type": "string", "description": "one plain-English line a planner can read"},
@@ -61,11 +69,74 @@ class LLMUnavailable(RuntimeError):
     pass
 
 
+def pick_provider():
+    """LLM_PROVIDER wins if set; otherwise whichever API key is present (Anthropic first)."""
+    p = (os.getenv("LLM_PROVIDER") or "").strip().lower()
+    if p in ("anthropic", "openai"):
+        return p
+    if os.getenv("ANTHROPIC_API_KEY"):
+        return "anthropic"
+    if os.getenv("OPENAI_API_KEY"):
+        return "openai"
+    return None
+
+
+class OpenAIAdapter:
+    """Lets the harness call OpenAI with the same request and response shape it uses for Claude:
+    a forced function call carrying the same JSON schema, tool results for the repair turn, token usage.
+    Everything after the call (validation, repair, cache, tracing, fallback) is shared."""
+
+    def __init__(self, client):
+        self.client = client
+        self.messages = self          # so callers can write adapter.messages.create(...)
+
+    @staticmethod
+    def _to_openai(system, messages):
+        out = [{"role": "system", "content": system}]
+        for m in messages:
+            c = m["content"]
+            if isinstance(c, str):
+                out.append({"role": m["role"], "content": c})
+                continue
+            if m["role"] == "assistant":
+                calls = [{"id": b.id, "type": "function", "function": {"name": b.name, "arguments": json.dumps(b.input or {})}}
+                         for b in c if getattr(b, "type", "") == "tool_use"]
+                out.append({"role": "assistant", "content": None, "tool_calls": calls})
+            else:
+                for b in c:
+                    if isinstance(b, dict) and b.get("type") == "tool_result":
+                        out.append({"role": "tool", "tool_call_id": b["tool_use_id"], "content": str(b.get("content", ""))})
+                    elif isinstance(b, dict) and b.get("type") == "text":
+                        out.append({"role": "user", "content": b["text"]})
+        return out
+
+    def create(self, model, max_tokens, system, tools, tool_choice, messages, temperature=None):
+        from types import SimpleNamespace as NS
+        fns = [{"type": "function", "function": {"name": t["name"], "description": t.get("description", ""), "parameters": t["input_schema"]}}
+               for t in tools]
+        r = self.client.chat.completions.create(
+            model=model, messages=self._to_openai(system, messages), tools=fns,
+            tool_choice={"type": "function", "function": {"name": tool_choice["name"]}},
+            max_completion_tokens=max(max_tokens, 4000))   # newer models reason before answering; leave room
+        msg = r.choices[0].message
+        content = []
+        for tc in (msg.tool_calls or []):
+            try:
+                args = json.loads(tc.function.arguments or "{}")
+            except ValueError:
+                args = None                                # invalid JSON -> the harness asks for a repair
+            content.append(NS(type="tool_use", id=tc.id, name=tc.function.name, input=args))
+        u = getattr(r, "usage", None)
+        return NS(content=content, usage=NS(input_tokens=getattr(u, "prompt_tokens", 0) or 0,
+                                            output_tokens=getattr(u, "completion_tokens", 0) or 0))
+
+
 class LLMParser:
-    def __init__(self, master, model="claude-haiku-5-5", prompt="parse_v1.md", timeout=8.0, max_retries=1, client=None,
-                 trace_path=None, last_day=25):
+    def __init__(self, master, model=None, prompt="parse_v1.md", timeout=8.0, max_retries=1, client=None,
+                 trace_path=None, last_day=25, provider=None):
         self.M = master
-        self.model = model
+        self.provider = provider or pick_provider() or "anthropic"
+        self.model = model or DEFAULT_MODEL[self.provider]
         self.prompt_name = prompt
         self.template = open(os.path.join(HERE, "prompts", prompt)).read()
         self.prompt_version = f"{prompt}@{hashlib.sha256(self.template.encode()).hexdigest()[:8]}"
@@ -78,11 +149,18 @@ class LLMParser:
         os.makedirs(os.path.dirname(self.trace_path), exist_ok=True)
         self.usage = dict(calls=0, input_tokens=0, output_tokens=0, usd=0.0, cache_hits=0, failures=0)
         if client is None:
-            key = os.getenv("ANTHROPIC_API_KEY")
-            if not key:
-                raise LLMUnavailable("ANTHROPIC_API_KEY not set")
-            import anthropic
-            client = anthropic.Anthropic(api_key=key, timeout=timeout, max_retries=0)
+            if self.provider == "openai":
+                key = os.getenv("OPENAI_API_KEY")
+                if not key:
+                    raise LLMUnavailable("OPENAI_API_KEY not set")
+                import openai
+                client = OpenAIAdapter(openai.OpenAI(api_key=key, timeout=timeout + 12, max_retries=0))
+            else:
+                key = os.getenv("ANTHROPIC_API_KEY")
+                if not key:
+                    raise LLMUnavailable("ANTHROPIC_API_KEY not set")
+                import anthropic
+                client = anthropic.Anthropic(api_key=key, timeout=timeout, max_retries=0)
         self.client = client
 
     def system_prompt(self, today):
@@ -111,7 +189,7 @@ class LLMParser:
         last_err = None
         for attempt in range(self.max_retries + 1):
             t0 = time.perf_counter()
-            rec = dict(ts=time.time(), model=self.model, prompt=self.prompt_version, message_id=msg.get("id"), attempt=attempt)
+            rec = dict(ts=time.time(), provider=self.provider, model=self.model, prompt=self.prompt_version, message_id=msg.get("id"), attempt=attempt)
             try:
                 resp = self.client.messages.create(model=self.model, max_tokens=1200, temperature=0, system=system,
                                                    tools=[TOOL], tool_choice={"type": "tool", "name": "record_facts"}, messages=messages)
