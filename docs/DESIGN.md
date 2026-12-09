@@ -37,6 +37,8 @@ commits the latest plan shortly before the end so the factory never runs idle).
 
 ## 3. Architecture
 
+![How the Kenari Planning Desk is built](images/architecture.png)
+
 * **planner/** is a plain Python library with no web code. It runs the same in the service, in `run_headless.py`
   and in the evaluation.
 * **service/app.py** (Flask) owns one engine. A single worker thread does all planning; HTTP requests only enqueue

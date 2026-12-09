@@ -80,13 +80,9 @@ Full method, ablations and error analysis are in [docs/EVALUATION.md](docs/EVALU
 
 ## How it is built
 
-```mermaid
-flowchart LR
-  D[Planner dashboard<br/>browser] <-->|HTTPS + live updates| S[Planner service<br/>Flask, port 8095]
-  S <-->|briefing, plans, events| F[Factory simulator<br/>Flask, port 8090]
-  S --> L[planner library]
-  L <-->|message in, facts out| C[LLM API<br/>gpt-6-luna or Claude Haiku 5.5]
-```
+![How the Kenari Planning Desk is built: factory simulator, planner service (read, then decide), language model, dashboard](docs/images/architecture.png)
+
+A scalable version is in [docs/images/architecture.svg](docs/images/architecture.svg).
 
 | Part | Done by | Why |
 | --- | --- | --- |
