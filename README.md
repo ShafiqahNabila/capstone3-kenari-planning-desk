@@ -140,8 +140,12 @@ ALLOW_RESET=1 python server.py              # Windows PowerShell: $env:ALLOW_RES
 python service/app.py                       # prints three login tokens
 ```
 
-Open http://localhost:8095 and sign in with the **planner** token. Click **Commit Day 1 plan** to advance a day,
-or switch on **Autopilot**.
+Open http://127.0.0.1:8095 and sign in with the **planner** token. Click **Commit Day 1 plan** to advance a day,
+or switch on **Autopilot**. When the run ends, the dashboard shows the final report.
+
+**On Windows (Command Prompt)** use `py` instead of `python` and `py -m pip install -r requirements.txt`, set
+variables with `set NAME=value` (one per line, before the command that needs them; they last only in that window),
+and open `127.0.0.1` rather than `localhost`, which on Windows waits about 2 s for IPv6 first.
 
 To use the AI parser, set **one** API key in the window where you start the service (never commit it):
 
@@ -153,6 +157,9 @@ export OPENAI_API_KEY=sk-...        # macOS / Linux
 
 The service picks whichever key is set (`LLM_PROVIDER=openai|anthropic` forces one; `LLM_MODEL` overrides the
 model). Without a key the rule parser is used and everything else works the same.
+
+Check that the AI really answers (one call, no fallback): `python tools/check_llm.py` prints **AI CALL OK** or the
+exact error. On the dashboard, any message the rule parser read instead of the AI is marked in the Inbox.
 
 Docker alternative: `docker compose up --build` (simulator on 8090, planner on 8095).
 
