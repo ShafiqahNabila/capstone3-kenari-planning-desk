@@ -89,6 +89,7 @@ class OpenAIAdapter:
     def __init__(self, client):
         self.client = client
         self.messages = self          # so callers can write adapter.messages.create(...)
+        self.reasoning_ok = {}        # model -> whether it accepts reasoning_effort
 
     @staticmethod
     def _to_openai(system, messages):
@@ -114,10 +115,24 @@ class OpenAIAdapter:
         from types import SimpleNamespace as NS
         fns = [{"type": "function", "function": {"name": t["name"], "description": t.get("description", ""), "parameters": t["input_schema"]}}
                for t in tools]
-        r = self.client.chat.completions.create(
-            model=model, messages=self._to_openai(system, messages), tools=fns,
-            tool_choice={"type": "function", "function": {"name": tool_choice["name"]}},
-            max_completion_tokens=max(max_tokens, 4000))   # newer models reason before answering; leave room
+        req = dict(model=model, messages=self._to_openai(system, messages), tools=fns,
+                   tool_choice={"type": "function", "function": {"name": tool_choice["name"]}},
+                   max_completion_tokens=max(max_tokens, 4000))
+        # Reasoning models (e.g. gpt-6-luna) refuse function tools on chat completions unless reasoning is off;
+        # older models refuse the reasoning_effort parameter itself. Send it, and drop it once if a model says no.
+        if self.reasoning_ok.get(model, True):
+            req["reasoning_effort"] = "none"
+        try:
+            r = self.client.chat.completions.create(**req)
+        except Exception as ex:
+            text = str(ex).lower()
+            if "reasoning_effort" in req and "reasoning" in text and ("unsupported" in text or "unrecognized" in text
+                                                                       or "not supported" in text or "invalid" in text):
+                self.reasoning_ok[model] = False
+                req.pop("reasoning_effort")
+                r = self.client.chat.completions.create(**req)
+            else:
+                raise
         msg = r.choices[0].message
         content = []
         for tc in (msg.tool_calls or []):

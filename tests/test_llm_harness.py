@@ -130,7 +130,7 @@ def test_openai_valid():
     assert req["model"] == "gpt-6-luna" and req["tool_choice"]["function"]["name"] == "record_facts"
     assert req["messages"][0]["role"] == "system" and "<<<MESSAGE" in req["messages"][1]["content"]
     assert req["tools"][0]["function"]["parameters"]["required"] == ["contains_instructions", "facts"]
-    assert "temperature" not in req and p.usage["usd"] > 0
+    assert "temperature" not in req and req["reasoning_effort"] == "none" and p.usage["usd"] > 0
 
 
 def test_openai_repair_after_bad_codes_and_bad_json():
@@ -143,6 +143,32 @@ def test_openai_repair_after_bad_codes_and_bad_json():
     second = seen[1]["messages"]
     assert second[-2]["role"] == "assistant" and second[-2]["tool_calls"][0]["id"] == "call_a"
     assert second[-1]["role"] == "tool" and second[-1]["tool_call_id"] == "call_a" and "S9" in second[-1]["content"]
+
+
+def test_openai_reasoning_rules():
+    """gpt-6-luna style: tools need reasoning_effort 'none'. Older models: the parameter itself is refused."""
+    import openai
+    seen = []
+
+    def server(refuse_param):
+        def handler(request):
+            body = json.loads(request.content)
+            seen.append(body)
+            if refuse_param and "reasoning_effort" in body:
+                return httpx.Response(400, json={"error": {"message": "Unrecognized request argument supplied: reasoning_effort", "type": "invalid_request_error"}})
+            if not refuse_param and body.get("reasoning_effort") != "none":
+                return httpx.Response(400, json={"error": {"message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions.", "type": "invalid_request_error"}})
+            return httpx.Response(200, json=oa_completion(json.dumps(GOOD)))
+        return OpenAIAdapter(openai.OpenAI(api_key="test", base_url="https://api.test/v1", max_retries=0,
+                                           http_client=httpx.Client(transport=httpx.MockTransport(handler))))
+    p = LLMParser(M, client=server(False), provider="openai", trace_path="/tmp/trace_test.jsonl")
+    assert p.parse(MSG, 6)[0][0].station == "S2" and seen[-1]["reasoning_effort"] == "none"
+    seen.clear()
+    old = LLMParser(M, client=server(True), provider="openai", model="gpt-4o-mini", trace_path="/tmp/trace_test.jsonl")
+    assert old.parse(MSG, 6)[0][0].station == "S2" and len(seen) == 2 and "reasoning_effort" not in seen[-1]
+    seen.clear()
+    old.parse(dict(MSG, id="M0002", text=MSG["text"] + " Second note."), 6)
+    assert len(seen) == 1 and "reasoning_effort" not in seen[0]          # remembered: no wasted call
 
 
 def test_openai_outage_falls_back_to_rules():
