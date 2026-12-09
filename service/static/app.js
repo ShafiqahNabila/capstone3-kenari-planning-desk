@@ -127,6 +127,7 @@
   function topBar() {
     const lt = L(), st = S.st || {};
     const meta = (lt && lt.briefing_meta) || {};
+    const fin = st.finished;
     const committed = st.committed;
     const day = lt ? lt.day : (st.day || "–");
     const label = meta.calendar ? meta.calendar.replace(/^Day \d+ \(|\)$/g, "") : "";
@@ -134,14 +135,14 @@
     return `
       <header class="top">
         <div class="brand"><h1>Kenari Planning Desk</h1></div>
-        <div class="day"><strong>Day ${esc(day)}${meta.last_day ? ` of ${esc(meta.last_day)}` : ""}</strong><small>${esc(label)}</small></div>
+        <div class="day"><strong>${fin ? "Run finished" : `Day ${esc(day)}${meta.last_day ? ` of ${esc(meta.last_day)}` : ""}`}</strong><small>${fin ? `${esc(fin.kpi ? fin.kpi.on_time_pct + "% on time" : "")}` : esc(label)}</small></div>
         <div class="day"><strong style="font-size:16px">${vtxt}</strong><small>${lt ? `replanned in ${fmt(lt.timing_ms && lt.timing_ms.total)} ms` : ""}</small></div>
         <span class="live ${S.live}" id="live"><i></i><span>${S.live === "busy" ? "Replanning" : S.live === "on" ? "Live" : DEMO ? "Snapshot" : "Offline"}</span></span>
         <div class="spacer"></div>
-        <div class="cost"><strong>${rm(meta.cost_so_far)}</strong><small>cost so far</small></div>
+        <div class="cost"><strong>${rm(fin ? fin.total_cost : meta.cost_so_far)}</strong><small>${fin ? "final total cost" : "cost so far"}</small></div>
         ${canAct() ? `<label class="switch" title="Commit each plan automatically when nothing is waiting for approval"><input type="checkbox" id="auto" ${st.autopilot ? "checked" : ""}> Autopilot</label>` : ""}
         <button class="btn ghost" id="replan" ${canAct() ? "" : "disabled"}>Replan now</button>
-        <button class="btn primary" id="commit" ${canAct() && lt && !committed ? "" : "disabled"}>${committed ? `Day ${esc(day)} committed` : `Commit Day ${esc(day)} plan`}</button>
+        <button class="btn primary" id="commit" ${canAct() && lt && !committed && !fin ? "" : "disabled"}>${fin ? "Run finished" : committed ? `Day ${esc(day)} committed` : `Commit Day ${esc(day)} plan`}</button>
         ${S.me ? `<button class="btn ghost small" id="logout" title="Signed in as ${esc(S.me.name)} (${esc(S.me.role)})">${esc(S.me.name)}</button>` : ""}
       </header>`;
   }

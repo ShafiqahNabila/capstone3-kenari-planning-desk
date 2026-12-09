@@ -154,6 +154,7 @@ class Service:
         self.pending_since = None
         self.subscribers = []
         self.day = None
+        self.final = None          # simulator's report once the run has finished
         self.reset_flag = False
         self.autopilot = os.getenv("AUTOPILOT", "0") == "1"
         self.sim_status = dict(ok=False, error="not connected yet")
@@ -262,8 +263,12 @@ class Service:
             raise RuntimeError(b["error"])
         if b.get("finished"):
             self.day = b["day"]
-            self.publish("finished", self.sim.report())
+            if self.final is None:
+                self.final = self.sim.report()
+                self.log("system", "run finished", f"total cost RM {self.final.get('total_cost')}")
+            self.publish("finished", self.final)
             return
+        self.final = None
         with self.engine_lock:
             self.ensure_engine(b)
             if self.day != b["day"]:
@@ -462,7 +467,7 @@ def _lite(res):
 def state():
     with S.lock:
         latest = S.versions[-1] if S.versions else None
-        key = (S.day, len(S.versions), len(S.committed), id(S.msg_snapshot))
+        key = (S.day, len(S.versions), len(S.committed), id(S.msg_snapshot), S.final is not None)
         if S.state_cache[0] == key:
             body = S.state_cache[1]
         else:
@@ -470,7 +475,7 @@ def state():
             body = json.dumps(dict(day=S.day, latest=latest, versions=[dict(version=v["version"], created=v["created"], reason=v["reason"],
                                                                                   ms=v["timing_ms"]["total"], fallback=v.get("fallback", False)) for v in S.versions],
                                    committed=S.committed.get(S.day), committed_days=sorted(S.committed), messages=msgs,
-                                   autopilot=S.autopilot, approval_mode=APPROVAL_MODE,
+                                   autopilot=S.autopilot, approval_mode=APPROVAL_MODE, finished=S.final,
                                    llm=dict(on=bool(S.engine and S.engine.llm), model=S.engine.llm.model if S.engine and S.engine.llm else None, usage=S.engine.llm.usage if S.engine and S.engine.llm else None)),
                               default=str)
             S.state_cache = (key, body)
