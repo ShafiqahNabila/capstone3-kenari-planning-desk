@@ -9,7 +9,7 @@
    "injection_caught": "0/0",
    "hallucinations": 0,
    "llm_failure": "",
-   "avg_ms": 0.5,
+   "avg_ms": 0.4,
    "by_kind": {
     "new_order": {
      "n": 7,
@@ -72,7 +72,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 1.6,
+    "ms": 1.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -178,7 +178,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 2.3,
+    "ms": 1.5,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -207,7 +207,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.4,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -273,7 +273,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 5.7,
+    "ms": 5.9,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -433,7 +433,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.5,
+    "ms": 0.4,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -467,7 +467,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.3,
+    "ms": 0.4,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -714,7 +714,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 1.3,
+    "ms": 0.5,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -915,7 +915,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -947,7 +947,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.2,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -976,7 +976,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1043,7 +1043,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.5,
+    "ms": 0.4,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1237,7 +1237,7 @@
       "review_reason": "no repair estimate given; assumed 1 day"
      }
     ],
-    "ms": 0.1,
+    "ms": 0.3,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1330,7 +1330,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1365,7 +1365,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.3,
+    "ms": 0.5,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1394,7 +1394,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1427,7 +1427,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1547,7 +1547,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1597,7 +1597,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1622,7 +1622,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1810,7 +1810,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1842,7 +1842,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 2.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1877,7 +1877,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.2,
+    "ms": 0.3,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1941,7 +1941,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -1970,7 +1970,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2110,7 +2110,7 @@
       "review_reason": "possible prompt injection: tries to override instructions (Malay)"
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "injection_caught": true,
@@ -2156,7 +2156,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2206,7 +2206,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2231,7 +2231,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2387,7 +2387,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2419,7 +2419,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2521,7 +2521,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.2,
+    "ms": 0.3,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2815,7 +2815,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -2840,7 +2840,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -3023,7 +3023,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -3186,7 +3186,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -3632,7 +3632,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -3664,7 +3664,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.0,
+    "ms": 0.1,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -3827,7 +3827,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],
@@ -3856,7 +3856,7 @@
       "review_reason": ""
      }
     ],
-    "ms": 0.1,
+    "ms": 0.2,
     "kind_ok": true,
     "fields_ok": true,
     "wrong_fields": [],

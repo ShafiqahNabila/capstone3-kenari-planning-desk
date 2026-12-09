@@ -171,6 +171,18 @@ def test_openai_reasoning_rules():
     assert len(seen) == 1 and "reasoning_effort" not in seen[0]          # remembered: no wasted call
 
 
+def test_ecn_quantity_change_normalised():
+    """The AI left remove_material empty for 'now needs 3 x IC-PWR (was 2)'; the planner must not add 3 on top of 2."""
+    payload = dict(contains_instructions=False, facts=[dict(kind="ecn", summary="MC310 IC-PWR 3 per unit", confidence="high", product="MC310",
+                                                            effective_day=12, remove_material=None, add_material="IC-PWR", add_qty=3, add_station="S1")])
+    p = LLMParser(M, client=FakeClient([resp(payload)]), trace_path="/tmp/trace_test.jsonl")
+    f = p.parse(dict(id="M0042", day=8, text="ECN-042: MC310 now needs 3 x IC-PWR per unit (was 2) from Day 12."), 8)[0][0]
+    assert f.remove_material == "IC-PWR" and f.add_qty == 3
+    from planner.model import Beliefs
+    B = Beliefs(ecns=[dict(product="MC310", effective_day=12, remove=f.remove_material, add=f.add_material, qty=f.add_qty, station=f.add_station)])
+    assert sum(q for m, q, _ in B.bom(M, "MC310", 12) if m == "IC-PWR") == 3
+
+
 def test_openai_outage_falls_back_to_rules():
     import openai
 
@@ -207,6 +219,6 @@ def test_provider_choice():
 
 if __name__ == "__main__":
     for n, f in list(globals().items()):
-        if n.startswith("test_openai") or n == "test_provider_choice":
+        if n.startswith("test_openai") or n in ("test_provider_choice", "test_ecn_quantity_change_normalised"):
             f()
             print("ok", n)

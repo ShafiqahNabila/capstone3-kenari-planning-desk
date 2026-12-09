@@ -17,7 +17,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from .facts import Fact, validate_fact
+from .facts import Fact, normalise_fact, validate_fact
 from .guard import wrap_untrusted
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -147,7 +147,7 @@ class OpenAIAdapter:
 
 
 class LLMParser:
-    def __init__(self, master, model=None, prompt="parse_v1.md", timeout=8.0, max_retries=1, client=None,
+    def __init__(self, master, model=None, prompt="parse_v2.md", timeout=8.0, max_retries=1, client=None,
                  trace_path=None, last_day=25, provider=None):
         self.M = master
         self.provider = provider or pick_provider() or "anthropic"
@@ -169,7 +169,7 @@ class LLMParser:
                 if not key:
                     raise LLMUnavailable("OPENAI_API_KEY not set")
                 import openai
-                client = OpenAIAdapter(openai.OpenAI(api_key=key, timeout=timeout + 12, max_retries=0))
+                client = OpenAIAdapter(openai.OpenAI(api_key=key, timeout=timeout + 2, max_retries=0))   # then rule fallback
             else:
                 key = os.getenv("ANTHROPIC_API_KEY")
                 if not key:
@@ -238,6 +238,7 @@ class LLMParser:
                     if assumption:
                         f.review_reason = f"assumed: {assumption}"
                         f.needs_review = True
+                    normalise_fact(f, self.M)
                     errs = validate_fact(f, self.M, today, self.last_day)
                     if errs and f.kind not in ("info", "new_order", "order_change"):
                         problems.append(f"fact {i} ({f.kind}): " + "; ".join(errs))

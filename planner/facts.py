@@ -55,6 +55,16 @@ class Fact(BaseModel):
         return v.upper() if isinstance(v, str) else v
 
 
+def normalise_fact(f: Fact, M) -> Fact:
+    """Deterministic clean-ups applied to every fact, whoever produced it."""
+    if f.kind == "ecn" and not f.remove_material and f.product in M.products and f.add_material:
+        bom = {m: s for m, _, s in M.products[f.product]["bom"]}
+        if f.add_material in bom:              # adding a part the product already uses = a quantity change
+            f.remove_material = f.add_material
+            f.add_station = f.add_station or bom[f.add_material]
+    return f
+
+
 def validate_fact(f: Fact, M, today: int, last_day: int) -> list[str]:
     """Returns a list of problems; empty means the fact may be used by the planner."""
     errs = []

@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import mrp, world
-from .facts import Fact, validate_fact
+from .facts import Fact, normalise_fact, validate_fact
 from .guard import screen
 from .model import RULE_TEXT, RULES, Policy, apply_arrivals, capacity, remaining_days, rollout
 from .parse_rules import parse_message
@@ -81,6 +81,7 @@ class Engine:
                 f.message_id = mid
                 if f.kind == "supplier_delay":
                     f.start_day = msg["day"]
+                normalise_fact(f, self.M)
                 errs = validate_fact(f, self.M, today, b["last_day"])
                 if flags:
                     f.needs_review = True
