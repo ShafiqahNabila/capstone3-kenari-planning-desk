@@ -106,12 +106,29 @@
     };
   }
 
+  function finalReport(fin) {
+    const c = fin.cost || {}, k = fin.kpi || {};
+    const rows = [["Late penalty", c.late_penalty], ["Expedite", c.expedite], ["Holding", c.holding], ["Overtime", c.overtime], ["Waste", c.waste], ["Obsolete stock", c.obsolete]];
+    return `<section class="final" style="max-width:640px">
+      <h2>Run finished: ${esc(fin.scenario || "")}</h2>
+      <p>Final total cost <strong>${rm(fin.total_cost)}</strong>. ${esc(k.orders_done)} of ${esc(k.orders_total)} orders done, ${esc(k.on_time_pct)}% on time,
+        ${esc(k.shortage_events)} material shortages, ${esc(k.idle_minutes_lost)} idle minutes lost.</p>
+      <table><thead><tr><th>Cost</th><th style="text-align:right">RM</th></tr></thead><tbody>
+        ${rows.map(([n, v]) => `<tr><td>${n}</td><td style="text-align:right">${rm(v || 0)}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="empty">To start again at Day 1, run <code>py tools\\restart_run.py</code>.</p>
+    </section>`;
+  }
+
   // ------------------------------------------------------------------ render
   function render() {
     const st = S.st, lt = L();
     document.title = lt ? `Day ${lt.day} · Kenari Planning Desk` : "Kenari Planning Desk";
     if (!lt) {
-      $("#app").innerHTML = topBar() + `<div class="main"><p class="empty">Waiting for the first plan. The service replans as soon as it can reach the simulator.</p></div>`;
+      const fin = st && st.finished;
+      const body = fin ? finalReport(fin)
+        : `<p class="empty">Waiting for the first plan. The service replans as soon as it can reach the simulator.</p>`;
+      $("#app").innerHTML = topBar() + `<div class="main">${body}</div>`;
       bindTop();
       return;
     }
@@ -131,7 +148,7 @@
     const committed = st.committed;
     const day = lt ? lt.day : (st.day || "–");
     const label = meta.calendar ? meta.calendar.replace(/^Day \d+ \(|\)$/g, "") : "";
-    const vtxt = lt ? `Plan v${lt.version} at ${esc(lt.created || "")}` : "No plan yet";
+    const vtxt = lt ? `Plan v${lt.version} at ${esc(lt.created || "")}` : fin ? "Final report" : "No plan yet";
     return `
       <header class="top">
         <div class="brand"><h1>Kenari Planning Desk</h1></div>
