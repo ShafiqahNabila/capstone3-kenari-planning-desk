@@ -1,18 +1,19 @@
 {
  "ai_parser": "gpt-6-luna",
  "samples": [
-  1815,
-  1706,
-  2223,
-  1994,
-  1404,
-  1400,
-  1494,
-  1493
+  2984,
+  2754,
+  2511,
+  2769,
+  2741,
+  2389,
+  2617,
+  null
  ],
- "p50_ms": 1600,
- "max_ms": 2223,
+ "p50_ms": 2741,
+ "max_ms": 2984,
  "target_ms": 5000,
- "met": true,
- "measured": "2026-12-09, Windows laptop, OpenAI gpt-6-luna"
+ "met": false,
+ "note": "7 of 8 under 5 s; 1 sample got no AI answer within the 20 s OpenAI timeout and fell back to the rule parser (timeout now 10 s)",
+ "measured": "2026-12-09, Windows laptop, OpenAI gpt-6-luna, model answering (after the reasoning_effort fix)"
 }

@@ -122,12 +122,14 @@ Every login, replan, approval and commit is in the audit trail.
 
 * Works with OpenAI (gpt-6-luna) or Anthropic (Claude Haiku 5.5): whichever API key is set. Both go through the
   same schema, validation, repair, cache, tracing and fallback; only the call itself differs (`OpenAIAdapter`).
-* Prompt in `planner/prompts/parse_v1.md`; version = file name + content hash, written to every trace.
+* Prompt in `planner/prompts/parse_v2.md` (v1 kept for comparison; v2 adds the rule for quantity-change ECNs); version = file name + content hash, written to every trace.
+* `normalise_fact` fixes a quantity-change ECN with no part removed, so the BOM is never double-counted.
+* A failed AI call is never hidden: `tools/check_llm.py` calls the model with no fallback, the evaluation scripts print how many messages the model answered, and the Inbox marks any message read by the rule parser instead.
 * Tool call `record_facts` with a JSON schema; pydantic + master-data validation; one repair turn that shows the
   model its validation errors; then rule fallback.
 * Guardrails: fencing, injection flag, code screen, cross-check with rules, review queue.
 * Tracing: `traces/llm.jsonl` (time, model, prompt version, message id, attempt, latency, tokens, USD, outcome).
-* Tests: `tests/test_llm_harness.py` (valid output, repair retry, outage fallback, injection quarantine, cache).
+* Tests: `tests/test_llm_harness.py`, 10 tests (valid output, repair retry, outage fallback, injection quarantine, OpenAI adapter incl. the reasoning_effort rule, provider choice, quantity-change ECN).
 
 ## 10. Planner screens (section 4b)
 

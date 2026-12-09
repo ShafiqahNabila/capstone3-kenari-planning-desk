@@ -71,8 +71,10 @@ delay, ECN parts and quantity, hold quantity, scrap).
 | Practice (rules) | 33 | 100% | 97% → 100%* | n/a | 0 |
 | **Unseen wording, first run (rules)** | 101 | **100%** | **82.4%** | **10/10** | **0** |
 | Unseen wording after fixes (rules) | 101 | 100% | 100%* | 10/10 | 0 |
-| **Practice (LLM: OpenAI gpt-6-luna)** | 33 | **100%** | **100%** | n/a | **0** |
-| **Unseen wording (LLM: OpenAI gpt-6-luna)** | 101 | **100%** | **100%** | **10/10** | **0** |
+| **Practice, held-out (LLM: gpt-6-luna, prompt v1)** | 33 | **100%** | **93.9%** | n/a | **0** |
+| **Unseen wording, held-out (LLM: gpt-6-luna, prompt v1)** | 101 | **100%** | **96.7%** | **10/10** | **0** |
+| Practice after fix (LLM, prompt v2) | 33 | 100% | 100%* | n/a | 0 |
+| Unseen wording after fix (LLM, prompt v2) | 101 | 100% | 100%* | 10/10 | 0 |
 
 \* The practice miss was the open-ended window "from Day 20" (the ground truth ends at Day 25; we use "open").
 Both are treated as equal because they have the same effect. After the first unseen run, three rule gaps were
@@ -80,11 +82,26 @@ fixed: "X replaced by Y", "uses 3 pcs … instead of 2", and Malay "lewat N hari
 a held-out figure.** The honest held-out figure for rules is 82%, and that gap is why the LLM parser is the
 primary path.
 
-**The LLM figure is held-out.** The rules were fixed after seeing the unseen set, but the LLM prompt
-(`parse_v1.md`) was never changed for it. gpt-6-luna got every key field right on all 134 messages, across all
-eight fact types, with no hallucinated facts. Average time per message through the full pipeline (guard, model
-call, validation, rule cross-check): 607 ms on the practice set and 495 ms on the unseen set. Measured
+**The LLM held-out figure is 96.7% on unseen wording and 93.9% on practice.** It was measured with prompt
+`parse_v1.md`, which was never tuned on these sets, and every message was answered by the model (33/33 and
+101/101; the scripts now report this count). All of its misses were one pattern: ECNs that change only a part's
+quantity ("now needs 3 x IC-PWR, was 2"). The model left `remove_material` empty, which would have added the new
+quantity on top of the old one. Two fixes followed: prompt `parse_v2.md` states the rule for quantity changes,
+and `normalise_fact` in code sets `remove_material` to the same part when the added part is already in the BOM.
+After the fix the model scores 100% on both sets (33/33, 101/101 answered; 1.08 s and 1.44 s average per message
+through the full pipeline). **Like the rule fixes, the 100% after the fix is not held-out.** Measured
 9 December 2026 with `python eval/eval_parser.py --llm`.
+
+**A bug found while measuring.** The first "LLM" scores (100%, about 0.5 s per message) were not the model's.
+OpenAI rejected every call with a 400 error ("function tools with reasoning_effort are not supported for
+gpt-6-luna"), and the harness fell back to the rule parser silently, exactly as designed for an outage. The
+fallback hid the fault. The adapter now sends `reasoning_effort="none"` (and drops it for models that refuse
+the parameter), `tools/check_llm.py` calls the model once with no fallback, the evaluation scripts print how many
+messages the model actually answered, and the dashboard Inbox marks any message the rule parser read instead.
+Every LLM figure in this report comes from runs where the model answered all messages.
+
+**End to end with the AI.** A full 25-day headless run (`run_headless.py --llm`) had the model answer all 14
+messages and finished at RM 29,984.10, identical to the rule parser, so the plan was unchanged.
 
 One limit: the code screen (`guard.py`) catches all 10 injection attempts by itself, so this test cannot show how
 many the model's own `contains_instructions` flag would catch without it. Both layers stay on.
@@ -104,15 +121,18 @@ is less costly because the briefing's station status corrects today every day.
 | Measure | Result | Target |
 | --- | --- | --- |
 | Full replan (engine), per day, 7 scenarios | 140 to 290 ms average, 1.4 s worst | < 2 s |
-| Message arrives → new plan on dashboards, **AI on** (gpt-6-luna, Windows laptop, 8 samples) | **1.6 s median, 2.2 s max** | **< 5 s with the LLM** |
+| Message arrives → new plan on dashboards, **AI on** (gpt-6-luna, Windows laptop, 8 samples) | **2.7 s median, 3.0 s max** (7 of 8; 1 timed out) | **< 5 s with the LLM** |
 | Message arrives → new plan on dashboards, rule parser (Linux, 8 samples) | 0.75 s median, 0.86 s max | < 2 s (rules) |
 | Dashboard read with 40 planners polling + 20-event burst | 2.2 ms median, 64 ms p95, 0 errors | < 300 ms p95 |
 | Replans caused by a 20-event burst | 11 (debounce 0.4 s) | fewer than events |
 
-With the AI on, the 1.6 s is roughly: 0.4 s debounce, 0.5 to 0.6 s for the model to read the message (measured in
-section 4) and about 0.6 to 1 s to replan to Day 25. Measured on 9 December 2026 with `eval/replan_latency.py`,
-which times the first published plan that contains each test message. 7 of 8 samples were also under 2 s. Calls are
-cached per message, so a replan without new messages never waits for the model.
+With the AI on, the 2.7 s is roughly: 0.4 s debounce, 1 to 1.5 s for the model to read the message (section 4)
+and about 0.6 to 1 s to replan to Day 25. Measured on 9 December 2026 with `eval/replan_latency.py`, which times
+the first published plan that contains each test message. Seven samples ran from 2.4 to 3.0 s. The eighth got no
+answer within the OpenAI timeout (then 20 s); that message fell back to the rule parser, so the plan still came,
+but late. The timeout is now 10 s, so the worst case for a slow or failed AI call is about 11 s before the rule
+parser takes over. Calls are cached per message, so a replan without new messages never waits for the model.
+In the headless run the engine's replan with the AI averaged 1.4 s, worst 4.9 s, per day.
 
 Two problems were found and fixed while measuring. On Windows, Python tried `localhost` as IPv6 first while both
 servers listen on IPv4, adding about 2 s per request (about 5 s per replan); every connection now uses `127.0.0.1`.

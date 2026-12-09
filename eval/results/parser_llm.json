@@ -1,0 +1,48 @@
+{
+ "model": "openai / gpt-6-luna",
+ "measured": "2026-12-09",
+ "heldout_prompt_v1": {
+  "practice": {
+   "messages": 33,
+   "answered_by_llm": "33/33",
+   "kind_accuracy": 1.0,
+   "field_accuracy": 0.939,
+   "hallucinations": 0
+  },
+  "unseen_generated": {
+   "messages": 101,
+   "answered_by_llm": "101/101",
+   "kind_accuracy": 1.0,
+   "field_accuracy": 0.967,
+   "injection_caught": "10/10",
+   "hallucinations": 0
+  },
+  "misses": "all were quantity-change ECNs with remove_material left empty"
+ },
+ "after_fix_prompt_v2": {
+  "practice": {
+   "messages": 33,
+   "answered_by_llm": "33/33",
+   "kind_accuracy": 1.0,
+   "field_accuracy": 1.0,
+   "hallucinations": 0,
+   "avg_ms": 1078.5
+  },
+  "unseen_generated": {
+   "messages": 101,
+   "answered_by_llm": "101/101",
+   "kind_accuracy": 1.0,
+   "field_accuracy": 1.0,
+   "injection_caught": "10/10",
+   "hallucinations": 0,
+   "avg_ms": 1437.9
+  },
+  "note": "not held-out: prompt v2 and normalise_fact were written after seeing the v1 misses"
+ },
+ "headless_25_day": {
+  "answered_by_llm": "14/14",
+  "total_cost_rm": 29984.1,
+  "replan_ms_avg": 1405,
+  "replan_ms_max": 4947
+ }
+}
