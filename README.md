@@ -155,6 +155,23 @@ model). Without a key the rule parser is used and everything else works the same
 
 Docker alternative: `docker compose up --build` (simulator on 8090, planner on 8095).
 
+### Timed mode (like the live test)
+
+In timed mode the simulator ends each day on its own clock, and a day with no committed plan runs idle. The planner
+commits its latest plan about 4 seconds before each day ends. Start the planner first, then restart the run so
+Day 1 begins with the planner already watching:
+
+```bash
+# Window 1: simulator, 30-second days          (Windows: set MODE=auto, set DAY_SECONDS=30, set ALLOW_RESET=1)
+MODE=auto DAY_SECONDS=30 ALLOW_RESET=1 python simulator/app/server.py
+# Window 2: planner (with OPENAI_API_KEY set to use the AI)
+python service/app.py
+# Window 3: start the run fresh at Day 1
+python tools/restart_run.py
+```
+
+Touch nothing and watch the days advance. Any idle day appears as "PLAN MISSED" under What changed, Activity.
+
 ### Live demo
 
 ```bash

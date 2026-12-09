@@ -195,26 +195,36 @@ class Service:
     # ---- memory survives restarts (the simulator only shows each message on the day it arrives)
     MEM = os.path.join(os.path.dirname(__file__), "data", "memory.pkl")
 
-    def save_memory(self):
+    @staticmethod
+    def run_fingerprint(b):
+        """Identifies one moment of one simulator run: same day, same cost so far, same open orders."""
+        return (b.get("day"), round(float(b.get("cost_so_far") or 0), 2), tuple(sorted(o["id"] for o in b.get("orders", []))))
+
+    def save_memory(self, b):
         import pickle
         os.makedirs(os.path.dirname(self.MEM), exist_ok=True)
         tmp = self.MEM + ".tmp"
         with open(tmp, "wb") as f:
-            pickle.dump(dict(scenario=self.scenario, day=self.day, store=self.engine.store, approved=self.engine.approved,
-                             committed=self.committed), f)
+            pickle.dump(dict(scenario=self.scenario, day=self.day, fingerprint=self.run_fingerprint(b), store=self.engine.store,
+                             approved=self.engine.approved, committed=self.committed), f)
         os.replace(tmp, self.MEM)
 
     def load_memory(self, b):
+        """Restore memory only into the SAME simulator run (a planner restart in the middle of a day). Memory from
+        another run of the same scenario (e.g. yesterday's rehearsal) must never leak into a fresh run."""
         import pickle
         if not os.path.exists(self.MEM) or self.reset_flag:
             return
         try:
             with open(self.MEM, "rb") as f:
                 m = pickle.load(f)
-            if m.get("scenario") == self.scenario and m.get("day") and m["day"] <= b["day"]:
+            if m.get("scenario") == self.scenario and m.get("fingerprint") == self.run_fingerprint(b):
                 self.engine.store, self.engine.approved = m["store"], m["approved"]
                 self.committed = m.get("committed", {})
-                self.log("system", "memory restored", f"{len(m['store'].messages)} messages, {len(m['store'].facts)} facts up to day {m['day']}")
+                self.log("system", "memory restored", f"{len(m['store'].messages)} messages, {len(m['store'].facts)} facts, same run, day {m['day']}")
+            else:
+                self.log("system", "memory from another run ignored",
+                         f"saved at day {m.get('day')}; this run is at day {b.get('day')}. Messages from earlier days of this run, if any, are not known.")
         except Exception as ex:
             self.log("system", "memory not restored", ex)
 
@@ -298,7 +308,7 @@ class Service:
             result["fallback"] = used_fallback
             snapshot = self.snapshot_messages()
             try:
-                self.save_memory()
+                self.save_memory(b)
             except Exception as ex:
                 self.log("system", "memory save failed", ex)
         with self.lock:
