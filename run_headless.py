@@ -56,6 +56,12 @@ if __name__ == "__main__":
     print(json.dumps(rep, indent=1))
     print("replan ms avg/max:", stats["replan_ms_avg"], stats["replan_ms_max"], "wall s:", round(time.time() - t, 1))
     if a.llm:
+        logs = eng.store.parse_log
+        by_llm = sum(l["parser"] == "llm" for l in logs)
+        print(f"messages answered by the AI: {by_llm} of {len(logs)}")
+        fail = next((l["notes"] for l in logs if l["parser"] != "llm"), None)
+        if fail:
+            print("AI FALLBACK (rule parser used):", fail)
         print("facts read:")
         for f in eng.store.facts:
             if f.kind not in ("info", "new_order", "order_change"):

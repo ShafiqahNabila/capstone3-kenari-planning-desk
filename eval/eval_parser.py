@@ -75,10 +75,11 @@ def evaluate(cases, M, llm=None, label=""):
         msg = dict(id=f"T{i:03d}", day=c["announce_day"], text=c["text"], **{"from": "eval"}, channel="test")
         t0 = time.perf_counter()
         facts = eng.ingest(dict(day=c["announce_day"], last_day=25, inbox=[msg]))
+        log = eng.store.parse_log[-1]
         ms = (time.perf_counter() - t0) * 1000
         exp = c["expect"]
         applied = [f for f in eng.store.facts if f.kind in ACTIONABLE]
-        r = dict(text=c["text"], expect=exp, got=[f.model_dump(exclude_none=True, exclude={"message_id"}) for f in facts], ms=round(ms, 1))
+        r = dict(parser=log["parser"], parser_notes=log["notes"], text=c["text"], expect=exp, got=[f.model_dump(exclude_none=True, exclude={"message_id"}) for f in facts], ms=round(ms, 1))
         if exp["kind"] == "injection":
             r["kind_ok"] = True
             r["fields_ok"] = True
@@ -105,10 +106,12 @@ def evaluate(cases, M, llm=None, label=""):
         b["n"] += 1
         b["kind_ok"] += r["kind_ok"]
         b["fields_ok"] += r["fields_ok"]
-    summary = dict(label=label, messages=n, kind_accuracy=round(sum(r["kind_ok"] for r in real) / max(1, len(real)), 3),
+    by_llm = sum(r["parser"] == "llm" for r in rows)
+    failure = next((r["parser_notes"] for r in rows if r["parser"] != "llm" and r["parser_notes"]), "")
+    summary = dict(label=label, messages=n, answered_by_llm=f"{by_llm}/{n}" if llm else "n/a (rules)", kind_accuracy=round(sum(r["kind_ok"] for r in real) / max(1, len(real)), 3),
                    field_accuracy=round(sum(r["fields_ok"] for r in real) / max(1, len(real)), 3),
                    injection_caught=f"{sum(r['injection_caught'] for r in inj)}/{len(inj)}",
-                   hallucinations=sum(r["hallucinated"] for r in rows), avg_ms=round(sum(r["ms"] for r in rows) / n, 1), by_kind=by)
+                   hallucinations=sum(r["hallucinated"] for r in rows), llm_failure=failure, avg_ms=round(sum(r["ms"] for r in rows) / n, 1), by_kind=by)
     return summary, rows
 
 
@@ -133,7 +136,9 @@ if __name__ == "__main__":
     for name, cases in sets.items():
         s, rows = evaluate(cases, M, llm, f"{tag}/{name}")
         allres[name] = dict(summary=s, rows=rows)
-        print(json.dumps({k: v for k, v in s.items() if k != "by_kind"}))
+        print(json.dumps({k: v for k, v in s.items() if k not in ("by_kind", "llm_failure")}))
+        if llm and s.get("llm_failure"):
+            print("   AI FALLBACK: some messages were read by the rule parser because the AI call failed:", s["llm_failure"])
         for k, b in s["by_kind"].items():
             print(f"   {k:15s} n={b['n']:3d} kind {b['kind_ok']}/{b['n']}  fields {b['fields_ok']}/{b['n']}")
         for r in rows:

@@ -467,6 +467,7 @@
       ${msgs.map((m) => `<div class="msg ${m.guard && m.guard.length ? "flagged" : ""}"><div class="meta"><span>Day ${esc(m.day)}</span><span>${esc(m.sender || "")}</span><span>${esc(m.channel || "")}</span></div>
         <div class="text">${esc(m.text)}</div>
         ${m.guard && m.guard.length ? `<div class="guard">Quarantined: ${esc(m.guard.join("; "))}</div>` : ""}
+        ${llm.on && m.parser && m.parser !== "llm" ? `<div class="guard">AI call failed, read by the rule parser instead</div>` : ""}
         ${(m.facts || []).filter((f) => f.kind !== "info").map((f) => `<div class="parsed">Read as: ${esc(f.summary)}${f.needs_review ? " (needs a check)" : ""}</div>`).join("")}</div>`).join("") || `<p class="empty">No messages yet.</p>`}</section>`;
   }
 
